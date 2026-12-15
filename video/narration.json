@@ -38,6 +38,11 @@
       "text": "My favorite feature about Fireworks Nexus is Nexus Auto's per-turn routing. In one run, an easy mock fix went to DeepSeek Ultra-fast in under two seconds, while a trickier module-isolation case was routed to a stronger GLM model — all through the same auto model id. I never picked a model, and I still got the routing, the receipts, and the savings."
     },
     {
+      "id": "proof",
+      "slide": "proof.html",
+      "text": "And here's the proof, right in the Nexus dashboard. Analytics shows the week's traffic across open-weight models. Savings compares our spend to Claude Opus 5.5: two dollars versus about twenty, with a ninety-seven percent cache hit rate."
+    },
+    {
       "id": "outro",
       "slide": "outro.html",
       "text": "Capy. Deterministic codemods for the boring eighty percent. Nexus Auto for the gnarly twenty. And tests as the receipt. Try it with pnpm capy demo."

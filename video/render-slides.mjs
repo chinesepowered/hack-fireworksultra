@@ -35,10 +35,12 @@ for (let index = 0; index < narration.scenes.length; index += 1) {
   try {
     const slideDuration = durations[scene.id] + 0.9;
     const baseCss = pathToFileURL(path.resolve("video/slides/base.css")).href;
+    const repoRootUrl = pathToFileURL(path.resolve(".")).href;
     const html = fs
       .readFileSync(path.join("video/slides", scene.slide), "utf8")
       .replace("{{MASCOT}}", mascot)
-      .replace('href="base.css"', `href="${baseCss}"`);
+      .replace('href="base.css"', `href="${baseCss}"`)
+      .replace(/src="docs\//g, `src="${repoRootUrl}/docs/`);
     const htmlPath = path.join(htmlOut, `${prefix}-${scene.id}.html`);
     fs.writeFileSync(htmlPath, html, "utf8");
 

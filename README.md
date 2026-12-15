@@ -17,7 +17,7 @@ Large codebase migrations — moving a 33-file Jest suite to Vitest, dragging a 
 </p>
 
 <p align="center">
-  <b>Demo video</b> — 3:25, 1080p, live run + walkthrough (uploaded with the HackerSquad submission) · script in <a href="docs/demo-script.md">docs/demo-script.md</a> · reproducible pipeline in <code>video/</code><br/>
+  <b>Demo video</b> — 3:42, 1080p, live run + walkthrough + Nexus dashboard proof (uploaded with the HackerSquad submission) · script in <a href="docs/demo-script.md">docs/demo-script.md</a> · reproducible pipeline in <code>video/</code><br/>
   <b>Pitch deck:</b> <a href="pitch/capy-pitch.pdf">pitch/capy-pitch.pdf</a>
 </p>
 
@@ -290,4 +290,10 @@ node scripts/gen-legacy-shop.mjs   # regenerate the flagship fixture
 
 ## Nexus proof
 
-All development and all of Capy's runtime traffic went through Nexus. See [`docs/nexus-proof.md`](docs/nexus-proof.md) for the Analytics/Savings screenshots and the `usageSavings:query` API snippet.
+All development and all of Capy's runtime traffic went through Nexus. Straight from the dashboard:
+
+| Nexus **Analytics** — build-week usage by model | Nexus **Savings** — spend vs Claude Opus 5.5 |
+| --- | --- |
+| ![Nexus Analytics](docs/images/nexus-analytics.png) | ![Nexus Savings](docs/images/nexus-savings.png) |
+
+See [`docs/nexus-proof.md`](docs/nexus-proof.md) for the details and the `usageSavings:query` API snippet.
