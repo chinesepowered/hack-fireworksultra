@@ -94,7 +94,7 @@ export async function runTests(options: RunTestOptions): Promise<TestSummary> {
     runner: options.runner,
     command: `pnpm ${args.join(" ")}`,
     durationMs,
-    suites: raw.numTotalTestSuites ?? (raw.testResults?.length ?? 0),
+    suites: raw.testResults?.length ?? raw.numTotalTestSuites ?? 0,
     tests: raw.numTotalTests ?? 0,
     passed: raw.numPassedTests ?? 0,
     failed: raw.numFailedTests ?? 0,

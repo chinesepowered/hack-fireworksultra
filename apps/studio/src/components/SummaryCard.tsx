@@ -33,7 +33,11 @@ export function SummaryCard({
       <div className="summary-card__body">
         <div className="summary-card__eyebrow">
           {summary.success ? <Sparkles size={14} /> : <AlertTriangle size={14} />}
-          {summary.success ? "migration verified" : "finished with notes"}
+          {summary.success
+            ? needsHuman.length > 0
+              ? "migration verified · pre-existing failures flagged"
+              : "migration verified"
+            : "finished with notes"}
         </div>
         <h2>
           {summary.success
@@ -42,7 +46,11 @@ export function SummaryCard({
         </h2>
         <p>
           {summary.success
-            ? `${final?.passed ?? 0}/${final?.tests ?? 0} tests pass under ${final?.runner ?? "vitest"}. The source checkout was never touched.`
+            ? `${final?.passed ?? 0}/${final?.tests ?? 0} tests pass under ${final?.runner ?? "vitest"}. The source checkout was never touched.${
+                needsHuman.length > 0
+                  ? ` ${needsHuman.length} pre-existing Jest failure${needsHuman.length === 1 ? " is" : "s are"} flagged, not hidden.`
+                  : ""
+              }`
             : "Capy isolated the hard cases, wrote down exactly why, and kept the rest of the suite green."}
         </p>
         <div className="summary-stats">

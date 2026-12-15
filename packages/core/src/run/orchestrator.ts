@@ -227,13 +227,20 @@ export class CapyRun {
         "repair",
         final.success
           ? "Nexus Auto closed the gap; the migrated suite is green"
-          : `${final.failed} test${final.failed === 1 ? "" : "s"} still need a human`,
+          : `${final.failed} test${final.failed === 1 ? " still needs" : "s still need"} a human`,
       );
     }
 
     this.phaseStart("finalize", "Writing the diff, report and receipt");
     this.markFinalStates(final);
-    this.summary.success = final.success;
+    const newFailures = final.failedFiles.filter((file) => !this.baselineFailed.has(file));
+    this.summary.success = final.tests > 0 && newFailures.length === 0;
+    if (this.summary.success && this.baselineFailed.size > 0) {
+      this.log(
+        "info",
+        `Every migrated file is green. ${this.baselineFailed.size} pre-existing Jest failure${this.baselineFailed.size === 1 ? " is" : "s are"} flagged for a human, not hidden.`,
+      );
+    }
     this.summary.finishedAt = Date.now();
     this.status = final.success ? "success" : "failed";
     this.finalizeReports();

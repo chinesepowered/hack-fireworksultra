@@ -53,7 +53,18 @@ function renderMarkdown(summary: RunSummary, patchPath: string): string {
   lines.push(`**Recipe:** ${summary.recipeId}  `);
   lines.push(`**Source:** \`${summary.sourcePath}\`  `);
   lines.push(`**Workspace:** \`${summary.workPath}\` (${summary.mode})  `);
-  lines.push(`**Result:** ${summary.success ? "✅ All migrated tests pass" : "⚠️ Migration finished with files that need a human"}  `);
+  const preExistingCount = summary.files.filter(
+    (file) => file.state === "needs-human" && file.reason?.includes("pre-existing"),
+  ).length;
+  lines.push(
+    `**Result:** ${
+      summary.success
+        ? preExistingCount > 0
+          ? `✅ All migrated files pass (${preExistingCount} pre-existing failure${preExistingCount === 1 ? "" : "s"} flagged)`
+          : "✅ All migrated tests pass"
+        : "⚠️ Migration finished with files that need a human"
+    }  `,
+  );
   lines.push(`**Elapsed:** ${elapsed.toFixed(1)}s`);
   lines.push("");
 
@@ -72,9 +83,19 @@ function renderMarkdown(summary: RunSummary, patchPath: string): string {
   lines.push(`## How the work was split`);
   lines.push("");
   lines.push(`- **Deterministic codemods:** ${codemodFiles} files touched without spending a single token`);
-  lines.push(`- **Nexus Auto:** ${aiFiles} files repaired across ${summary.llm.turns} turns`);
-  lines.push(`- **Needs a human:** ${needsHuman.length} files`);
+  lines.push(
+    `- **Nexus Auto:** ${aiFiles} file${aiFiles === 1 ? "" : "s"} repaired across ${summary.llm.turns} turn${summary.llm.turns === 1 ? "" : "s"}`,
+  );
+  lines.push(`- **Needs a human:** ${needsHuman.length} file${needsHuman.length === 1 ? "" : "s"}`);
   lines.push("");
+
+  const preExisting = needsHuman.filter((file) => file.reason?.includes("pre-existing"));
+  if (preExisting.length > 0) {
+    lines.push(
+      `> ${preExisting.length} file${preExisting.length === 1 ? "" : "s"} already failed under Jest before the migration. Capy detected this at the baseline and did not spend tokens on it.`,
+    );
+    lines.push("");
+  }
 
   if (needsHuman.length > 0) {
     lines.push(`### Files that need a human`);
@@ -108,7 +129,10 @@ function renderMarkdown(summary: RunSummary, patchPath: string): string {
   lines.push(`| File | State | AI attempts | Notes |`);
   lines.push(`| --- | --- | ---: | --- |`);
   for (const file of summary.files) {
-    const notes = file.notes.slice(0, 3).join("; ").replace(/\|/g, "\\|");
+    const notes = [...(file.reason ? [file.reason] : []), ...file.notes]
+      .slice(0, 3)
+      .join("; ")
+      .replace(/\|/g, "\\|");
     lines.push(`| \`${file.path}\` | ${file.state} | ${file.attempts} | ${notes} |`);
   }
   lines.push("");

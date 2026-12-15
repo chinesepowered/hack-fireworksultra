@@ -28,6 +28,7 @@ program
   .option("--port <port>", "Studio port", "8787")
   .option("--no-open", "Do not open the browser")
   .action(async (options: { port: string; open: boolean }) => {
+    warnIfStudioMissing();
     const studio = startStudioServer({ port: Number(options.port) });
     console.log(pc.bold(pc.green("\n  Capy is awake.\n")));
     console.log(`  Studio: ${pc.cyan(studio.url)}`);
@@ -88,6 +89,7 @@ program
   .option("--port <port>", "Studio port", "8787")
   .option("--no-open", "Do not open the browser")
   .action(async (options: { port: string; open: boolean }) => {
+    warnIfStudioMissing();
     const studio = startStudioServer({ port: Number(options.port) });
     console.log(`Capy Studio: ${pc.cyan(studio.url)}`);
     if (options.open) await openBrowser(studio.url);
@@ -212,5 +214,15 @@ async function openBrowser(url: string): Promise<void> {
     }
   } catch {
     // opening a browser is a convenience, not a requirement
+  }
+}
+
+function warnIfStudioMissing(): void {
+  if (!fs.existsSync(path.resolve("apps/studio/dist/index.html"))) {
+    console.log(
+      pc.yellow(
+        "Capy Studio is not built yet. Run `pnpm build:studio` first (or `pnpm dev:studio` for the dev server).",
+      ),
+    );
   }
 }
