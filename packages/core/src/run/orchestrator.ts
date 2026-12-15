@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { execa } from "execa";
 import { prepareWorkspace } from "../git/workspace.js";
 import { MissingApiKeyError, NexusAutoClient, resolveApiKey } from "../llm/nexus.js";
 import { jestToVitestRecipe } from "../recipes/jest-to-vitest/recipe.js";
@@ -146,6 +147,7 @@ export class CapyRun {
     this.mode = await prepareWorkspace(this.options.targetPath, this.workPath, branch);
     this.summary.mode = this.mode;
     this.summary.workPath = this.workPath;
+    await this.reuseSourceLockfile();
     this.emit({
       type: "run-started",
       runId: this.runId,
@@ -395,7 +397,36 @@ export class CapyRun {
       return;
     }
     const logger = this.lineLogger("pnpm");
-    await installDependencies(this.workPath, logger);
+    const frozen = !force && fs.existsSync(path.join(this.workPath, "pnpm-lock.yaml"));
+    await installDependencies(this.workPath, logger, { frozen });
+  }
+
+  /**
+   * Worktrees only contain tracked files, so an untracked pnpm-lock.yaml would
+   * be missing and a fresh resolution could drift from the source install.
+   * Reuse whatever the source repo resolved against.
+   */
+  private async reuseSourceLockfile(): Promise<void> {
+    const lockPath = path.join(this.workPath, "pnpm-lock.yaml");
+    if (fs.existsSync(lockPath)) return;
+    const sourceLock = path.join(this.options.targetPath, "pnpm-lock.yaml");
+    if (fs.existsSync(sourceLock)) {
+      fs.copyFileSync(sourceLock, lockPath);
+      this.log("info", "Reusing the repo's pnpm lockfile so the baseline installs the same versions.");
+      return;
+    }
+    const hasOtherLock =
+      fs.existsSync(path.join(this.options.targetPath, "yarn.lock")) ||
+      fs.existsSync(path.join(this.options.targetPath, "package-lock.json"));
+    if (!hasOtherLock) return;
+    try {
+      await execa("pnpm", ["import"], { cwd: this.workPath, timeout: 120_000 });
+      if (fs.existsSync(lockPath)) {
+        this.log("info", "Imported the repo's lockfile so the baseline installs the same versions.");
+      }
+    } catch {
+      this.log("warn", "Could not import the repo's lockfile; installing with a fresh resolution.");
+    }
   }
 
   private async runSuite(runner: "jest" | "vitest", phase: "baseline" | "verify" | "repair"): Promise<TestSummary> {

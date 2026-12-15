@@ -9,6 +9,7 @@ export type JestConfigShape = {
   testPathIgnorePatterns?: string[];
   setupFiles?: string[];
   setupFilesAfterEnv?: string[];
+  globals?: Record<string, unknown>;
   moduleNameMapper?: Record<string, string>;
   collectCoverage?: boolean;
   collectCoverageFrom?: string[];
@@ -54,6 +55,18 @@ export function generateVitestConfig(
   const environment = jestConfig?.testEnvironment ?? "node";
   test.push(`    environment: ${JSON.stringify(environment)},`);
   test.push("    globals: true,");
+
+  const jestGlobals = jestConfig?.globals;
+  if (jestGlobals && Object.keys(jestGlobals).length > 0) {
+    const entries = Object.entries(jestGlobals)
+      .filter(([, value]) => typeof value !== "function")
+      .map(([key, value]) => `      ${key}: ${JSON.stringify(value)}`);
+    if (entries.length > 0) {
+      test.push(`    define: {`);
+      test.push(...entries.map((entry) => `${entry},`));
+      test.push(`    },`);
+    }
+  }
 
   const include = buildIncludePatterns(jestConfig);
   test.push(`    include: ${formatArray(include)},`);
@@ -112,14 +125,61 @@ ${aliasBlock}
 }
 
 function buildIncludePatterns(jestConfig: JestConfigShape | undefined): string[] {
+  // Jest's testRegex is authoritative: translate the common shapes into globs
+  // so we do not sweep unrelated directories (like repo examples) into the run.
+  const testRegex = Array.isArray(jestConfig?.testRegex)
+    ? jestConfig.testRegex.join("|")
+    : typeof jestConfig?.testRegex === "string"
+      ? jestConfig.testRegex
+      : undefined;
+  if (testRegex) {
+    const suffixes = new Set<string>();
+    if (/test\\?\./.test(testRegex)) suffixes.add("test");
+    if (/spec\\?\./.test(testRegex)) suffixes.add("spec");
+    if (suffixes.size === 0) {
+      suffixes.add("test");
+      suffixes.add("spec");
+    }
+    const dirs = [...testRegex.matchAll(/\/([a-zA-Z0-9_][a-zA-Z0-9_.-]*)\//g)]
+      .map((match) => match[1])
+      .filter((dir) => dir && !dir.includes("(") && !dir.includes("["));
+    if (dirs.length > 0) {
+      const patterns: string[] = [];
+      for (const dir of dirs) {
+        for (const suffix of suffixes) {
+          patterns.push(`${dir}/**/*.${suffix}.{js,jsx,ts,tsx}`);
+        }
+      }
+      if (/__tests__/.test(testRegex)) {
+        patterns.push("__tests__/**/*.{js,jsx,ts,tsx}");
+      }
+      return [...new Set(patterns)];
+    }
+    const patterns: string[] = [];
+    for (const suffix of suffixes) {
+      patterns.push(`**/*.${suffix}.{js,jsx,ts,tsx}`);
+    }
+    return patterns;
+  }
+
   const roots = (jestConfig?.roots ?? ["src", "test", "tests"]).map((root) =>
     toProjectRelative(root).replace(/\/$/, ""),
   );
   const patterns: string[] = [];
+  // Jest repos commonly put tests in a top-level __tests__ directory.
+  patterns.push(`__tests__/**/*.{test,spec}.{js,jsx,ts,tsx}`);
+  patterns.push(`__tests__/**/__tests__/**/*.{js,jsx,ts,tsx}`);
   for (const root of roots) {
     if (root === "." || root === "") continue;
     patterns.push(`${root}/**/*.{test,spec}.{js,jsx,ts,tsx}`);
     patterns.push(`${root}/**/__tests__/**/*.{js,jsx,ts,tsx}`);
+  }
+  const matchText = [
+    ...(jestConfig?.testMatch ?? []),
+    jestConfig?.testRegex ?? "",
+  ].join(" ");
+  if (/__tests__/.test(matchText)) {
+    patterns.push(`__tests__/**/*.{js,jsx,ts,tsx}`);
   }
   return patterns.length > 0
     ? [...new Set(patterns)]

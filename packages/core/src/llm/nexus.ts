@@ -128,7 +128,7 @@ export class NexusAutoClient {
         messages: request.messages,
         stream: true,
         stream_options: { include_usage: true },
-        max_tokens: request.maxTokens ?? 8192,
+        max_tokens: request.maxTokens ?? 16384,
         temperature: request.temperature ?? 0.2,
       },
       { signal: request.signal },

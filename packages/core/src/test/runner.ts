@@ -34,8 +34,17 @@ export type RunTestOptions = {
 export async function runTests(options: RunTestOptions): Promise<TestSummary> {
   const args =
     options.runner === "jest"
-      ? ["exec", "jest", "--json", `--outputFile=${options.resultsFile}`, "--silent", "--colors=false"]
+      ? [
+          "--config.verify-deps-before-run=false",
+          "exec",
+          "jest",
+          "--json",
+          `--outputFile=${options.resultsFile}`,
+          "--silent",
+          "--colors=false",
+        ]
       : [
+          "--config.verify-deps-before-run=false",
           "exec",
           "vitest",
           "run",
@@ -121,20 +130,39 @@ function normalizePath(absolute: string, cwd: string): string {
 export async function installDependencies(
   cwd: string,
   onOutput?: (chunk: string) => void,
-  timeoutMs = 600_000,
+  options: { timeoutMs?: number; frozen?: boolean } = {},
 ): Promise<void> {
-  const child = execa(
-    "pnpm",
-    ["install", "--ignore-workspace", "--prefer-offline", "--no-frozen-lockfile"],
-    { cwd, reject: false, timeout: timeoutMs },
-  ) as ResultPromise;
+  const frozenArgs = options.frozen ? ["--frozen-lockfile"] : ["--no-frozen-lockfile"];
   const forward = (stream: NodeJS.ReadableStream | null) => {
     if (!stream) return;
     stream.on("data", (chunk: Buffer) => onOutput?.(chunk.toString()));
   };
-  forward(child.stdout);
-  forward(child.stderr);
-  const result = await child;
+  const runInstall = async (extraArgs: string[]) => {
+    const child = execa(
+      "pnpm",
+      [
+        "install",
+        "--ignore-workspace",
+        "--prefer-offline",
+        ...frozenArgs,
+        "--config.strict-dep-builds=false",
+        ...extraArgs,
+      ],
+      { cwd, reject: false, timeout: options.timeoutMs ?? 600_000 },
+    ) as ResultPromise;
+    forward(child.stdout);
+    forward(child.stderr);
+    return child;
+  };
+
+  let result = await runInstall([]);
+  // Some repos ship lifecycle scripts that assume a specific environment
+  // (husky's `prepare`, postinstall scaffolds). The migration does not need
+  // them, so fall back to a script-less install instead of giving up.
+  if (result.exitCode !== 0) {
+    onOutput?.("\n[pnpm] install failed once; retrying with --ignore-scripts\n");
+    result = await runInstall(["--ignore-scripts"]);
+  }
   if (result.exitCode !== 0) {
     throw new Error(
       `pnpm install failed (exit ${result.exitCode}):\n${truncate(String(result.stderr || result.stdout || ""), 4000)}`,
