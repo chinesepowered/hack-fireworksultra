@@ -34,8 +34,12 @@ Across these runs, 39 of 42 files in `legacy-shop` (and 11 of 13 in `legacy-chec
 
 Required screenshots (captured from the Nexus dashboard after the demo runs):
 
-- `docs/images/nexus-analytics.png` — **Analytics**, filtered to the buildathon dates.
-- `docs/images/nexus-savings.png` — **Savings**, showing actual cost vs the Claude Opus 5.5 baseline.
+- **Analytics** — `docs/images/nexus-analytics.png`, filtered to the buildathon dates.
+- **Savings** — `docs/images/nexus-savings.png`, showing actual cost vs the Claude Opus 5.5 baseline.
+
+![Nexus Analytics — build-week usage](images/nexus-analytics.png)
+
+![Nexus Savings — actual cost vs Claude Opus 5.5 baseline](images/nexus-savings.png)
 
 ## 4. Pull the same numbers via API
 
