@@ -1,0 +1,12 @@
+node_modules
+dist
+.capy
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+coverage
+__vitest_results__/
+__jest_results__/
+*.log
+.DS_Store

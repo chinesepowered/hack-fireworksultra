@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`report renders a stable receipt 1`] = `
+"LEGACY CHECKOUT
+region: US
+----------------
+yuzu x2  $5.00
+mug x1  $15.00
+----------------
+subtotal  $20.00
+tax       $1.65
+total     $21.65"
+`;

@@ -1,0 +1,22 @@
+{
+  "name": "capy",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Capy: the calm migration agent. Codemods do the boring 80%, Nexus Auto handles the gnarly 20%, tests prove the result.",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:studio": "pnpm --filter @capy/studio dev",
+    "build:studio": "pnpm --filter @capy/studio build",
+    "capy": "tsx apps/cli/src/index.ts",
+    "typecheck": "tsc -b"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "puppeteer-core": "^26.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

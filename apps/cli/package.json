@@ -1,0 +1,19 @@
+{
+  "name": "@capy/cli",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "capy": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -b --pretty",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@capy/core": "workspace:*",
+    "commander": "^14.0.2",
+    "execa": "^9.6.1",
+    "picocolors": "^1.1.1"
+  }
+}

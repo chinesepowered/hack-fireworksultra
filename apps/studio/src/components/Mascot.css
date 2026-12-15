@@ -1,0 +1,302 @@
+.mascot {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.capy-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.capy-body {
+  animation: capy-bob 4.5s ease-in-out infinite;
+  transform-origin: 130px 150px;
+}
+
+.mascot--testing .capy-body,
+.mascot--working .capy-body {
+  animation-duration: 2.4s;
+}
+
+.mascot--worried .capy-body {
+  animation: capy-shiver 0.5s linear infinite;
+}
+
+.mascot--sleeping .capy-body {
+  animation: capy-sleep 5s ease-in-out infinite;
+}
+
+.capy-eyes-happy,
+.capy-eyes-worried {
+  display: none;
+}
+
+.mascot--happy .capy-eyes {
+  display: none;
+}
+.mascot--happy .capy-eyes-happy {
+  display: block;
+}
+
+.mascot--worried .capy-eyes {
+  display: none;
+}
+.mascot--worried .capy-eyes-worried {
+  display: block;
+}
+
+.mascot--sleeping .capy-eyes {
+  animation: none;
+  transform: scaleY(0.12);
+  transform-origin: 108px 89px;
+}
+
+.eye {
+  animation: capy-blink 5.5s infinite;
+  transform-origin: 108px 89px;
+}
+
+.eye-right {
+  transform-origin: 152px 89px;
+}
+
+.mascot--worried .ear-left {
+  transform: rotate(-14deg);
+  transform-origin: 88px 64px;
+}
+.mascot--worried .ear-right {
+  transform: rotate(14deg);
+  transform-origin: 172px 64px;
+}
+
+.mascot--happy .capy-yuzu {
+  animation: capy-bounce 0.9s ease-in-out infinite;
+  transform-origin: 130px 61px;
+}
+
+.capy-sweat {
+  opacity: 0;
+}
+.mascot--worried .capy-sweat {
+  animation: capy-sweat 1.4s ease-in infinite;
+}
+
+.capy-bubbles {
+  opacity: 0;
+}
+.mascot--thinking .capy-bubbles {
+  opacity: 1;
+}
+.mascot--thinking .bubble-1 {
+  animation: capy-bubble 1.8s ease-in-out infinite;
+}
+.mascot--thinking .bubble-2 {
+  animation: capy-bubble 1.8s ease-in-out 0.3s infinite;
+}
+.mascot--thinking .bubble-3 {
+  animation: capy-bubble 1.8s ease-in-out 0.6s infinite;
+}
+
+.capy-sparkles .spark {
+  opacity: 0;
+}
+.mascot--happy .capy-sparkles .spark {
+  animation: capy-spark 1.6s ease-in-out infinite;
+}
+.mascot--happy .spark-2 {
+  animation-delay: 0.4s;
+}
+.mascot--happy .spark-3 {
+  animation-delay: 0.8s;
+}
+
+.capy-steam .wisp {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: capy-steam 4s ease-in-out infinite;
+}
+.capy-steam .wisp-2 {
+  animation-delay: 0.9s;
+}
+.capy-steam .wisp-3 {
+  animation-delay: 1.7s;
+}
+.mascot--testing .capy-steam .wisp {
+  animation-duration: 2.2s;
+}
+.mascot--sleeping .capy-steam .wisp {
+  animation-duration: 7s;
+}
+
+.ripple {
+  opacity: 0;
+}
+.ripple-1 {
+  animation: capy-ripple 3.2s ease-out infinite;
+}
+.ripple-2 {
+  animation: capy-ripple 3.2s ease-out 1.1s infinite;
+}
+.ripple-3 {
+  animation: capy-ripple 3.2s ease-out 2.2s infinite;
+}
+.mascot--testing .ripple-1 {
+  animation-duration: 1.6s;
+}
+.mascot--testing .ripple-2 {
+  animation-duration: 1.6s;
+  animation-delay: 0.55s;
+}
+.mascot--testing .ripple-3 {
+  animation-duration: 1.6s;
+  animation-delay: 1.1s;
+}
+
+.mascot--working .paw-right {
+  animation: capy-tap 0.5s ease-in-out infinite;
+  transform-origin: 172px 166px;
+}
+
+@keyframes capy-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-0.6deg);
+  }
+}
+
+@keyframes capy-shiver {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-1.5px);
+  }
+  75% {
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes capy-sleep {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(2px) scale(1.015);
+  }
+}
+
+@keyframes capy-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95%,
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes capy-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes capy-sweat {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes capy-bubble {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes capy-spark {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes capy-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleX(1);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scaleX(1.25);
+  }
+}
+
+@keyframes capy-ripple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes capy-tap {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capy-body,
+  .eye,
+  .capy-yuzu,
+  .capy-steam .wisp,
+  .ripple,
+  .paw {
+    animation: none !important;
+  }
+}

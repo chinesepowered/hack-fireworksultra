@@ -1,0 +1,27 @@
+{
+  "name": "@capy/core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -b --pretty"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.5",
+    "diff": "^8.0.2",
+    "execa": "^9.6.1",
+    "hono": "^4.10.5",
+    "openai": "^6.9.1",
+    "p-limit": "^7.2.0",
+    "ts-morph": "^27.0.2",
+    "typescript": "^5.9.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/diff": "^8.0.0"
+  }
+}
