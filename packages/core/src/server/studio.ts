@@ -33,13 +33,20 @@ export type StartRunBody = {
 const runs = new Map<string, CapyRun>();
 let activeRunId: string | null = null;
 
-export function getDemoFixturePath(): string {
+export function getDemoFixturePath(kind: "quick" | "shop" = "quick"): string {
+  const folder = kind === "shop" ? "legacy-shop" : "legacy-jest-app";
   const candidates = [
-    process.env.CAPY_FIXTURE_PATH,
-    path.resolve(process.cwd(), "fixtures", "legacy-jest-app"),
-    path.resolve(process.cwd(), "..", "..", "fixtures", "legacy-jest-app"),
+    kind === "quick" ? process.env.CAPY_FIXTURE_PATH : undefined,
+    path.resolve(process.cwd(), "fixtures", folder),
+    path.resolve(process.cwd(), "..", "..", "fixtures", folder),
   ].filter((candidate): candidate is string => Boolean(candidate));
   return candidates.find((candidate) => fs.existsSync(path.join(candidate, "package.json"))) ?? candidates[0]!;
+}
+
+export function resolveTargetPath(targetPath: string): string {
+  if (targetPath === "demo" || targetPath === "quick") return getDemoFixturePath("quick");
+  if (targetPath === "shop") return getDemoFixturePath("shop");
+  return path.resolve(targetPath);
 }
 
 export function createStudioApp(): Hono {
@@ -62,6 +69,10 @@ export function createStudioApp(): Hono {
       model: "auto",
       providers: "fireworks (open-weight only)",
       fixturePath: getDemoFixturePath(),
+      fixtures: {
+        quick: getDemoFixturePath("quick"),
+        shop: getDemoFixturePath("shop"),
+      },
     });
   });
 
@@ -108,8 +119,7 @@ export function createStudioApp(): Hono {
     if (activeRunId && runs.get(activeRunId)?.status === "running") {
       return c.json({ error: "A migration is already running. Wait for it to finish or abort it." }, 409);
     }
-    const targetPath =
-      body.targetPath === "demo" ? getDemoFixturePath() : path.resolve(body.targetPath);
+    const targetPath = resolveTargetPath(body.targetPath);
     if (!fs.existsSync(targetPath) || !fs.statSync(targetPath).isDirectory()) {
       return c.json({ error: `Not a directory: ${targetPath}` }, 400);
     }

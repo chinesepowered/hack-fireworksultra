@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="base.css" />
+<style>
+  .content { flex-direction: row; align-items: center; gap: 60px; padding-top: 10px; }
+  .left { flex: 1.1; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .left h1 { font-size: 100px; line-height: 0.95; }
+  .lines { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .line { display: flex; align-items: center; gap: 16px; font-family: var(--display); font-size: 38px; font-weight: 700; }
+  .line span.num { width: 74px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-family: var(--mono); font-size: 20px; font-weight: 700; flex-shrink: 0; }
+  .line--a .num { background: var(--caramel-soft); color: var(--caramel-deep); }
+  .line--b .num { background: var(--violet-soft); color: var(--violet); }
+  .line--c .num { background: var(--green-soft); color: var(--green); }
+  .cmd { margin-top: 12px; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 20px; background: #2b2118; color: #f1e3d0; font-family: var(--mono); font-size: 30px; box-shadow: 0 14px 34px rgba(43,33,24,0.24); }
+  .cmd b { color: #f2c38b; font-weight: 600; }
+  .scene { flex: 0.9; height: 680px; border-radius: 44px; background: radial-gradient(circle at 50% 78%, rgba(147,212,203,0.5), transparent 58%), linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,238,215,0.5)); border: 1.5px solid rgba(222,199,171,0.7); box-shadow: var(--shadow); display: flex; flex-direction: column; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .mascot-wrap { width: 480px; height: 420px; }
+  .caption { font-family: var(--display); font-size: 30px; font-weight: 700; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Fireworks Ultra-fast Buildathon · Indie · open-weight only</div>
+  </div>
+  <div class="content">
+    <div class="left">
+      <h1 class="pop" style="--d:.15s">Migrations,<br/><span class="grad">without the dread.</span></h1>
+      <div class="lines">
+        <div class="line line--a r" style="--d:.4s"><span class="num">80%</span> Codemods for the boring part.</div>
+        <div class="line line--b r" style="--d:.6s"><span class="num">20%</span> Nexus Auto for the gnarly part.</div>
+        <div class="line line--c r" style="--d:.8s"><span class="num">100%</span> Tests as the receipt.</div>
+      </div>
+      <div class="cmd r" style="--d:1.05s"><b>$</b> pnpm capy demo</div>
+    </div>
+    <div class="scene fade" style="--d:.3s">
+      <div class="mascot-wrap">{{MASCOT}}</div>
+      <div class="caption">All green. Time for a yuzu.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Capy · built with Fireworks Nexus Auto · open-weight only</span><span>07 / 08</span></div>
+</div>
+</body>
+</html>

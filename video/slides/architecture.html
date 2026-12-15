@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="base.css" />
+<style>
+  .content { gap: 26px; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+  .head h1 { font-size: 74px; margin-top: 16px; }
+  .head p { margin: 0 0 8px; font-size: 23px; color: var(--ink-soft); max-width: 560px; line-height: 1.45; text-align: right; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 12px; }
+  .step { flex: 1; padding: 22px 20px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 10px 26px rgba(95,62,30,0.08); display: flex; flex-direction: column; gap: 7px; min-height: 195px; }
+  .step__num { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .step__title { font-family: var(--display); font-size: 29px; font-weight: 700; line-height: 1.1; }
+  .step__body { font-size: 18.5px; color: var(--ink-soft); line-height: 1.38; }
+  .step__tag { margin-top: auto; display: inline-flex; align-self: flex-start; padding: 5px 11px; border-radius: 999px; font-size: 15px; font-weight: 700; }
+  .arrow { width: 40px; display: grid; display: flex; align-items: center; justify-content: center; font-size: 30px; color: var(--caramel); flex-shrink: 0; }
+  .step--teal { border-top: 6px solid var(--teal); } .step--teal .step__num { color: var(--teal); } .step--teal .step__tag { background: var(--teal-soft); color: var(--teal); }
+  .step--caramel { border-top: 6px solid var(--caramel); } .step--caramel .step__num { color: var(--caramel-deep); } .step--caramel .step__tag { background: var(--caramel-soft); color: var(--caramel-deep); }
+  .step--violet { border-top: 6px solid var(--violet); } .step--violet .step__num { color: var(--violet); } .step--violet .step__tag { background: var(--violet-soft); color: var(--violet); }
+  .step--green { border-top: 6px solid var(--green); } .step--green .step__num { color: var(--green); } .step--green .step__tag { background: var(--green-soft); color: var(--green); }
+  .split { display: flex; gap: 14px; margin-top: 6px; }
+  .split__bar { height: 118px; border-radius: 24px; padding: 18px 26px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .split__big { font-family: var(--display); font-size: 42px; font-weight: 800; line-height: 1; }
+  .split__small { font-size: 19px; line-height: 1.35; opacity: 0.92; }
+  .split__a { flex: 4; background: linear-gradient(135deg, #fff3e2, #f8e3c6); border: 1.5px solid #efd6b7; color: var(--caramel-deep); }
+  .split__b { flex: 1.2; background: linear-gradient(135deg, #f7f0ff, #efe1fb); border: 1.5px solid #e0cff4; color: #5a3390; }
+  .note { display: flex; gap: 14px; margin-top: 2px; }
+  .note span { flex: 1; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 16px; background: rgba(255,253,249,0.82); border: 1.5px solid var(--line); font-size: 18.5px; font-weight: 600; color: var(--ink-soft); }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Fireworks Ultra-fast Buildathon · Indie · open-weight only</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div>
+        <div class="eyebrow r" style="--d:.1s">How Capy works</div>
+        <h1 class="r" style="--d:.2s">Deterministic first. <span class="grad">AI second.</span> Tests decide.</h1>
+      </div>
+      <p class="r" style="--d:.35s">Every step emits typed events over SSE, so the whole migration is visible live in Capy Studio.</p>
+    </div>
+    <div class="flow">
+      <div class="step step--teal r" style="--d:.35s"><span class="step__num">01 · Baseline</span><span class="step__title">Run your tests first</span><span class="step__body">The existing Jest suite runs untouched and becomes the starting line.</span><span class="step__tag">Jest · 97/97</span></div>
+      <div class="arrow r" style="--d:.4s">→</div>
+      <div class="step step--caramel r" style="--d:.5s"><span class="step__num">02 · Codemods</span><span class="step__title">AST rewrites, 0 tokens</span><span class="step__body">Imports, mocks, timers, config, scripts and Jest snapshot keys.</span><span class="step__tag">ts-morph · free</span></div>
+      <div class="arrow r" style="--d:.55s">→</div>
+      <div class="step step--violet r" style="--d:.65s"><span class="step__num">03 · Nexus Auto</span><span class="step__title">Only the failing files</span><span class="step__body">One file per turn. Output validated, budgeted and bounded.</span><span class="step__tag">model: auto · open weights</span></div>
+      <div class="arrow r" style="--d:.7s">→</div>
+      <div class="step step--teal r" style="--d:.8s"><span class="step__num">04 · Verify</span><span class="step__title">Vitest says yes or no</span><span class="step__body">Structured JSON results drive the next round — or stop the run.</span><span class="step__tag">Vitest · 97/97</span></div>
+      <div class="arrow r" style="--d:.85s">→</div>
+      <div class="step step--green r" style="--d:.95s"><span class="step__num">05 · Receipt</span><span class="step__title">Patch + report</span><span class="step__body">git-apply-ready diff, per-file notes, models, cost and savings.</span><span class="step__tag">capy.patch · report.md</span></div>
+    </div>
+    <div class="split">
+      <div class="split__bar split__a r" style="--d:1.05s"><span class="split__big">80% → codemods</span><span class="split__small">Zero tokens. Zero guessing. 39 of 42 files never touch a model.</span></div>
+      <div class="split__bar split__b r" style="--d:1.15s"><span class="split__big">20% → Nexus Auto</span><span class="split__small">3 turns · $0.0029</span></div>
+    </div>
+    <div class="note">
+      <span class="r" style="--d:1.25s"><b>Safe workspace</b> — git worktree or temp copy; your checkout is never modified.</span>
+      <span class="r" style="--d:1.35s"><b>Validated AI</b> — parse · must differ · size guards · attempt, round and USD caps.</span>
+    </div>
+  </div>
+  <div class="footer"><span>Capy · codemods first, Nexus Auto for the hard 20%</span><span>03 / 08</span></div>
+</div>
+</body>
+</html>

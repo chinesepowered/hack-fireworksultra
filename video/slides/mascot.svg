@@ -1,0 +1,60 @@
+<svg viewBox="0 0 260 220" aria-hidden="true">
+  <defs>
+    <linearGradient id="capyBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CE9A69" />
+      <stop offset="1" stop-color="#A9703F" />
+    </linearGradient>
+    <linearGradient id="capyWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93D4CB" />
+      <stop offset="1" stop-color="#54ACA3" />
+    </linearGradient>
+    <radialGradient id="capyYuzu" cx="0.35" cy="0.3" r="1">
+      <stop offset="0" stop-color="#FFC96E" />
+      <stop offset="1" stop-color="#EF9A2E" />
+    </radialGradient>
+    <clipPath id="capyPool">
+      <ellipse cx="130" cy="184" rx="106" ry="30" />
+    </clipPath>
+  </defs>
+  <g class="capy-steam">
+    <path class="wisp wisp-1" d="M96 52 q12 -14 0 -30 q-10 -13 4 -26" />
+    <path class="wisp wisp-2" d="M132 44 q12 -14 0 -30 q-10 -13 4 -26" />
+    <path class="wisp wisp-3" d="M166 52 q12 -14 0 -30 q-10 -13 4 -26" />
+  </g>
+  <ellipse cx="130" cy="184" rx="106" ry="30" fill="url(#capyWater)" opacity="0.9" />
+  <g class="capy-body">
+    <ellipse class="ear" cx="88" cy="61" rx="9" ry="7" fill="#8E5C31" />
+    <ellipse class="ear" cx="172" cy="61" rx="9" ry="7" fill="#8E5C31" />
+    <ellipse cx="88" cy="62" rx="4.5" ry="3.5" fill="#6E4523" />
+    <ellipse cx="172" cy="62" rx="4.5" ry="3.5" fill="#6E4523" />
+    <ellipse cx="130" cy="146" rx="69" ry="50" fill="url(#capyBody)" />
+    <rect x="82" y="61" width="96" height="74" rx="33" fill="url(#capyBody)" />
+    <rect x="97" y="102" width="66" height="33" rx="17" fill="#EFCFA6" />
+    <ellipse cx="130" cy="112" rx="10.5" ry="5.5" fill="#54371F" />
+    <path d="M120 125 q10 6 20 0" stroke="#54371F" stroke-width="3" fill="none" stroke-linecap="round" />
+    <g>
+      <path d="M101 91 q7 -9 14 0" stroke="#31200F" stroke-width="3.8" fill="none" stroke-linecap="round" />
+      <path d="M145 91 q7 -9 14 0" stroke="#31200F" stroke-width="3.8" fill="none" stroke-linecap="round" />
+    </g>
+    <ellipse cx="90" cy="105" rx="8.5" ry="5" fill="#E58C6A" opacity="0.42" />
+    <ellipse cx="170" cy="105" rx="8.5" ry="5" fill="#E58C6A" opacity="0.42" />
+    <ellipse class="paw" cx="88" cy="168" rx="17" ry="11" fill="#B5814F" />
+    <ellipse class="paw" cx="172" cy="168" rx="17" ry="11" fill="#B5814F" />
+  </g>
+  <g clip-path="url(#capyPool)">
+    <ellipse cx="130" cy="200" rx="124" ry="36" fill="url(#capyWater)" />
+    <ellipse class="ripple ripple-1" cx="130" cy="176" rx="58" ry="10" fill="none" stroke="#FFF" stroke-opacity="0.55" stroke-width="2.5" />
+    <ellipse class="ripple ripple-2" cx="130" cy="176" rx="58" ry="10" fill="none" stroke="#FFF" stroke-opacity="0.4" stroke-width="2" />
+    <ellipse class="ripple ripple-3" cx="130" cy="176" rx="58" ry="10" fill="none" stroke="#FFF" stroke-opacity="0.3" stroke-width="1.5" />
+  </g>
+  <g class="capy-yuzu">
+    <circle cx="130" cy="54" r="13.5" fill="url(#capyYuzu)" />
+    <path d="M130 41.5 q11 -9 18 -2 q-9 7 -18 2" fill="#6FA85C" />
+    <circle cx="124" cy="49" r="3.6" fill="#FFF6E3" opacity="0.55" />
+  </g>
+  <g class="capy-sparkles">
+    <path class="spark spark-1" d="M46 96 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#F2A33C" />
+    <path class="spark spark-2" d="M216 110 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#F2A33C" />
+    <path class="spark spark-3" d="M60 160 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#8FD0C8" />
+  </g>
+</svg>

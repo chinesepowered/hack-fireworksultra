@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="base.css" />
+<style>
+  .content { gap: 24px; }
+  .head h1 { font-size: 82px; margin-top: 16px; }
+  .cols { display: flex; gap: 30px; flex: 1; margin-top: 8px; align-items: stretch; }
+  .left { flex: 1.1; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+  .step { display: flex; gap: 20px; padding: 22px 26px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 10px 26px rgba(95,62,30,0.08); align-items: flex-start; }
+  .step__n { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 26px; flex-shrink: 0; }
+  .step__title { font-family: var(--display); font-size: 29px; font-weight: 700; line-height: 1.15; }
+  .step__body { font-size: 20px; color: var(--ink-soft); line-height: 1.4; margin-top: 3px; }
+  .right { flex: 0.9; display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+  .receipt { padding: 28px 30px; border-radius: 28px; background: linear-gradient(118deg, #fff6e8 0%, #fffdf7 60%, #fff0e9 100%); border: 1.5px solid #efd6b7; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+  .receipt__eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b06a18; display: flex; align-items: center; gap: 8px; }
+  .receipt h2 { font-family: var(--display); font-size: 42px; line-height: 1.05; margin: 0; }
+  .receipt p { margin: 0; font-size: 21px; line-height: 1.5; color: var(--ink-soft); }
+  .receipt__chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rchip { padding: 8px 14px; border-radius: 999px; font-size: 18px; font-weight: 700; background: var(--paper); border: 1.5px solid var(--line); }
+  .rchip--warn { background: var(--red-soft); border-color: #f0cfc6; color: var(--red); }
+  .rchip--ok { background: var(--green-soft); border-color: #cfe8d8; color: var(--green); }
+  .guard { display: flex; gap: 10px; flex-wrap: wrap; }
+  .guard span { padding: 10px 15px; border-radius: 14px; background: rgba(255,253,249,0.85); border: 1.5px solid var(--line); font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+  .guard b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Fireworks Ultra-fast Buildathon · Indie · open-weight only</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div class="eyebrow eyebrow--caramel r" style="--d:.1s">Failure handling</div>
+      <h1 class="r" style="--d:.2s">Honest about what it <span class="grad">can't prove.</span></h1>
+    </div>
+    <div class="cols">
+      <div class="left">
+        <div class="step r" style="--d:.4s"><div class="step__n" style="background: var(--teal-soft); color: var(--teal);">1</div><div><div class="step__title">Baseline detects a pre-existing failure</div><div class="step__body">On <span class="mono">legacy-jest-hard</span>: 4/5 pass under Jest. The red test was already broken — not caused by the migration.</div></div></div>
+        <div class="step r" style="--d:.6s"><div class="step__n" style="background: var(--violet-soft); color: var(--violet);">2</div><div><div class="step__title">Nexus Auto only sees the migratable file</div><div class="step__body">1 turn, $0.0025. Zero tokens are spent chasing a bug Capy did not cause.</div></div></div>
+        <div class="step r" style="--d:.8s"><div class="step__n" style="background: var(--green-soft); color: var(--green);">3</div><div><div class="step__title">Report flags it for a human — not hidden</div><div class="step__body">Every other file is green. The run ends with a truthful list of what still needs a person.</div></div></div>
+        <div class="guard r" style="--d:1s"><span><b>Validated</b> parse · must differ · size guards</span><span><b>Bounded</b> attempts · rounds · USD budget</span><span><b>No progress?</b> stop</span></div>
+      </div>
+      <div class="right">
+        <div class="receipt r" style="--d:.7s">
+          <div class="receipt__eyebrow">⚠ migration verified · pre-existing failures flagged</div>
+          <h2>Every migrated file is green.</h2>
+          <p>1 pre-existing Jest failure is flagged, not hidden. The source checkout was never touched.</p>
+          <div class="receipt__chips">
+            <span class="rchip rchip--warn">1 for you · pre-existing</span>
+            <span class="rchip rchip--ok">4/5 green under Vitest</span>
+            <span class="rchip">0 tokens on the broken test</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Capy · isolation over hallucination</span><span>05 / 08</span></div>
+</div>
+</body>
+</html>

@@ -9,11 +9,12 @@ const EDGE = [
 
 const base = process.env.CAPY_STUDIO_URL || "http://127.0.0.1:8787";
 const outPath = process.argv[2] || ".capy/shot-live.png";
+const targetPath = process.argv[3] || "shop";
 
 const started = await fetch(`${base}/api/runs`, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ targetPath: "demo" }),
+  body: JSON.stringify({ targetPath }),
 }).then((response) => response.json());
 
 if (!started.runId) {

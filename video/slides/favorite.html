@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="base.css" />
+<style>
+  .content { gap: 20px; }
+  .quote-line { font-family: var(--display); font-size: 44px; font-weight: 700; color: var(--ink-soft); margin-top: 16px; }
+  .head h1 { font-size: 86px; margin-top: 2px; }
+  .cols { display: flex; gap: 26px; align-items: stretch; margin-top: 10px; }
+  .auto { flex: 0.62; padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(160deg, #f7f0ff, #fffdf9); border-color: #e3d3f5; text-align: center; }
+  .auto__label { font-size: 19px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); }
+  .auto__id { font-family: var(--mono); font-size: 56px; font-weight: 700; color: var(--violet); background: #fff; border: 2px solid #e3d3f5; border-radius: 20px; padding: 8px 28px; box-shadow: 0 10px 26px rgba(107,63,160,0.14); }
+  .auto__note { font-size: 20px; color: var(--ink-soft); line-height: 1.4; }
+  .routes { flex: 1.38; display: flex; flex-direction: column; gap: 16px; }
+  .route { flex: 1; padding: 20px 26px; display: flex; flex-direction: column; gap: 9px; justify-content: center; }
+  .route__top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .route__file { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--ink); }
+  .route__why { font-size: 20px; color: var(--ink-soft); }
+  .route__bottom { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .mchip { padding: 8px 15px; border-radius: 999px; font-family: var(--mono); font-size: 19px; font-weight: 700; color: #fff; }
+  .mchip--fast { background: linear-gradient(135deg, #6a55c9, #4f3ba8); }
+  .mchip--strong { background: linear-gradient(135deg, #8d4fc4, #6b3fa0); }
+  .stat { font-size: 20px; font-weight: 600; color: var(--ink-soft); }
+  .stat b { color: var(--green); }
+  .tag { margin-left: auto; font-size: 18px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--caramel-soft); color: var(--caramel-deep); }
+  .bottom { display: flex; gap: 14px; margin-top: 4px; }
+  .bottom > span { flex: 1; padding: 12px 18px; border-radius: 18px; background: rgba(255,253,249,0.85); border: 1.5px solid var(--line); font-size: 18px; font-weight: 600; color: var(--ink-soft); line-height: 1.4; }
+  .bottom b { color: var(--ink); } .bottom .g { font-style: normal; color: var(--green); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Fireworks Ultra-fast Buildathon · Indie · open-weight only</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div class="eyebrow eyebrow--violet r" style="--d:.1s">My favorite feature</div>
+      <div class="quote-line r" style="--d:.25s">“My favorite feature about Fireworks Nexus is…”</div>
+      <h1 class="r" style="--d:.45s">Nexus Auto's <span class="grad">per-turn routing.</span></h1>
+    </div>
+    <div class="cols">
+      <div class="card auto r" style="--d:.7s">
+        <span class="auto__label">one model id</span>
+        <span class="auto__id">auto</span>
+        <span class="auto__note">Nexus picks the model for every turn.<br/>Capy never chooses.</span>
+      </div>
+      <div class="routes">
+        <div class="card route r" style="--d:.85s">
+          <div class="route__top"><span class="route__file">test/api.test.ts</span><span class="tag">easy fix → ultra-fast model</span></div>
+          <div class="route__why">jest.requireActual inside a hoisted mock factory</div>
+          <div class="route__bottom"><span class="mchip mchip--fast">deepseek-v4p1-flash-1214-ultrafast</span><span class="stat">1.6s</span><span class="stat"><b>$0.0048</b></span></div>
+        </div>
+        <div class="card route r" style="--d:1s">
+          <div class="route__top"><span class="route__file">test/config.test.ts</span><span class="tag">trickier → stronger model</span></div>
+          <div class="route__why">jest.isolateModules + require() + env reload</div>
+          <div class="route__bottom"><span class="mchip mchip--strong">glm-5p3</span><span class="stat">4.0s</span><span class="stat"><b>$0.0029</b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span class="r" style="--d:1.15s"><b>legacy-checkout</b> · 26/26 green · 2 turns · <em class="g">$0.0059 vs $0.0294 Opus 5.5 → 80% saved</em></span>
+      <span class="r" style="--d:1.25s"><b>legacy-shop</b> · 97/97 green · 3 turns · <em class="g">$0.0029 vs $0.0471 Opus 5.5 → 93.8% saved</em></span>
+    </div>
+  </div>
+  <div class="footer"><span>Capy · per-turn routing, receipts, and savings</span><span>06 / 08</span></div>
+</div>
+</body>
+</html>

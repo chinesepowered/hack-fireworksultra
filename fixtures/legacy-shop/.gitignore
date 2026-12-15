@@ -1,0 +1,4 @@
+.jest-cache
+node_modules
+jest-results.json
+coverage

@@ -28,7 +28,7 @@ type Props = {
 };
 
 export function Landing({ health, recipes, starting, error, onStart }: Props) {
-  const [targetPath, setTargetPath] = useState("demo");
+  const [targetPath, setTargetPath] = useState("shop");
   const [recipeId, setRecipeId] = useState(recipes[0]?.id ?? "jest-to-vitest");
   const [advanced, setAdvanced] = useState(false);
   const [maxAiFiles, setMaxAiFiles] = useState(12);
@@ -114,15 +114,23 @@ export function Landing({ health, recipes, starting, error, onStart }: Props) {
                   className="input"
                   value={targetPath}
                   onChange={(event) => setTargetPath(event.target.value)}
-                  placeholder="C:\code\legacy-app or demo"
+                  placeholder="C:\code\legacy-app or shop"
                   spellCheck={false}
                 />
+                <button className="chip-button" type="button" onClick={() => setTargetPath("shop")}>
+                  legacy shop
+                </button>
                 <button className="chip-button" type="button" onClick={() => setTargetPath("demo")}>
-                  bundled demo
+                  legacy checkout
                 </button>
               </div>
               <span className="field__hint">
-                {targetPath === "demo" ? (
+                {targetPath === "shop" ? (
+                  <>
+                    Using <code>fixtures/legacy-shop</code> — 5 packages, 33 test files, 97 tests,
+                    snapshots, fake timers, spies and 3 gnarly mocks.
+                  </>
+                ) : targetPath === "demo" ? (
                   <>
                     Using <code>fixtures/legacy-jest-app</code> — 8 suites, 26 tests, one very 2019
                     mocking style.

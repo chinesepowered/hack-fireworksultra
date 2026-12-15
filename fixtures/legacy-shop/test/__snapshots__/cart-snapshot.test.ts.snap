@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`cart snapshot renders a stable summary 1`] = `
+{
+  "area": "cart",
+  "summary": "2 entries totaling $16.25",
+  "total": "$16.25",
+}
+`;

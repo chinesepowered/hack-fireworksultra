@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="base.css" />
+<style>
+  .content { gap: 24px; }
+  .head h1 { font-size: 80px; margin-top: 16px; }
+  .cols { display: flex; gap: 26px; flex: 1; margin-top: 8px; }
+  .col { flex: 1; padding: 28px 30px; display: flex; flex-direction: column; gap: 16px; }
+  .col h2 { font-family: var(--display); font-size: 34px; margin: 0; line-height: 1.1; }
+  .col p { margin: 0; font-size: 21px; color: var(--ink-soft); line-height: 1.45; }
+  pre { margin: 0; padding: 20px 22px; border-radius: 18px; background: #2b2118; color: #f1e3d0; font-family: var(--mono); font-size: 19px; line-height: 1.55; overflow: hidden; white-space: pre-wrap; }
+  pre .c { color: #b7a18a; } pre .k { color: #f2c38b; } pre .g { color: #9fe0b5; } pre .v { color: #d8b4f8; }
+  .pipe { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip { padding: 9px 16px; border-radius: 12px; font-size: 19px; font-weight: 700; background: var(--paper); border: 1.5px solid var(--line); }
+  .chip--violet { background: var(--violet-soft); border-color: #e3d3f5; color: var(--violet); }
+  .arrow { font-size: 26px; color: var(--caramel); }
+  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  li { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; color: var(--ink-soft); padding: 6px 0; }
+  li b { color: var(--ink); }
+  .tick { width: 30px; height: 30px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+  .banner { display: flex; align-items: center; gap: 16px; padding: 17px 26px; border-radius: 20px; background: linear-gradient(92deg, #f7f0ff, #fffdf7 60%, #effaf2); border: 1.5px solid #e3d3f5; font-size: 22px; font-weight: 600; }
+  .banner b { color: var(--violet); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Fireworks Ultra-fast Buildathon · Indie · open-weight only</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div class="eyebrow eyebrow--violet r" style="--d:.1s">Built with Fireworks Nexus</div>
+      <h1 class="r" style="--d:.2s">One model id: <span class="grad">auto.</span> Open weights only.</h1>
+    </div>
+    <div class="cols">
+      <div class="card col r" style="--d:.4s">
+        <h2>How we built Capy</h2>
+        <div class="pipe">
+          <span class="chip">Codex</span><span class="arrow">→</span>
+          <span class="chip">Nexus CLI</span><span class="arrow">→</span>
+          <span class="chip chip--violet">nexus/auto</span>
+        </div>
+        <pre><span class="c"># ~/.codex/config.toml</span>
+model_provider = <span class="g">"fireworks-ai"</span>
+model          = <span class="g">"nexus/auto"</span>
+http_headers   = { <span class="k">"x-nexus-providers"</span>: <span class="g">"fireworks"</span> }</pre>
+        <p>Open-weight only, all week. Build traffic shows up in Nexus <b>Analytics</b> and <b>Savings</b>.</p>
+      </div>
+      <div class="card col r" style="--d:.6s">
+        <h2>How Capy calls Nexus at runtime</h2>
+        <pre><span class="k">POST</span> /inference/v1/chat/completions
+model: <span class="g">"auto"</span>                     <span class="c">// the only id we send</span>
+<span class="k">x-nexus-providers</span>: fireworks
+<span class="c">// response: who served it, and what it cost</span>
+<span class="v">model</span>: <span class="g">"deepseek-v4p1-flash-…-ultrafast"</span>
+<span class="v">usage</span>: { <span class="v">cost</span>: <span class="g">0.0007</span>, prompt_tokens: <span class="g">1558</span>, … }</pre>
+        <ul>
+          <li><span class="tick">✓</span><span><b>No provider keys</b> — no closed models can be selected</span></li>
+          <li><span class="tick">✓</span><span><b>No model-selection logic</b> to maintain — Nexus routes each turn</span></li>
+          <li><span class="tick">✓</span><span><b>Real receipts</b> — served model, tokens and cost on every turn</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="banner r" style="--d:.85s"><span>✦</span><span>Nexus routes each turn. Every response names <b>the served model</b> and <b>the exact cost</b> — Capy surfaces both live in Studio and in the report.</span></div>
+  </div>
+  <div class="footer"><span>Capy · built with Fireworks Nexus Auto</span><span>04 / 08</span></div>
+</div>
+</body>
+</html>

@@ -60,12 +60,14 @@ export function RunView({ runId, snapshot, events, diffs, connected, error, onRe
           <div>
             <span className="run__eyebrow">migrating</span>
             <h1>
-              {summary.sourcePath.includes("legacy-jest-app")
+              {summary.sourcePath.includes("legacy-shop")
+                ? "legacy-shop"
+                : summary.sourcePath.includes("legacy-jest-app")
                 ? "legacy-checkout"
                 : shortenPath(summary.sourcePath)}
             </h1>
             <p>
-              {summary.sourcePath.includes("legacy-jest-app") ? "bundled demo · " : ""}
+              {summary.sourcePath.includes("legacy-") ? "bundled demo · " : ""}
               {snapshot.mode === "worktree" ? "git worktree" : "safe copy"} ·{" "}
               {summary.files.length} files in scope · run {runId.slice(-6)}
             </p>

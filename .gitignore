@@ -10,3 +10,6 @@ __vitest_results__/
 __jest_results__/
 *.log
 .DS_Store
+
+# video build artifacts (keep scripts, ignore renders)
+video/out/

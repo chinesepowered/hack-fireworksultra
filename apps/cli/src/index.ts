@@ -24,18 +24,20 @@ program
 
 program
   .command("demo")
-  .description("Open Capy Studio and migrate the bundled legacy Jest repo")
+  .description("Open Capy Studio and migrate the bundled legacy shop repo (33 files, 97 tests)")
   .option("--port <port>", "Studio port", "8787")
+  .option("--quick", "Use the smaller legacy-checkout fixture (8 files, 26 tests)")
   .option("--no-open", "Do not open the browser")
-  .action(async (options: { port: string; open: boolean }) => {
+  .action(async (options: { port: string; open: boolean; quick?: boolean }) => {
     warnIfStudioMissing();
     const studio = startStudioServer({ port: Number(options.port) });
+    const targetPath = options.quick ? "demo" : "shop";
     console.log(pc.bold(pc.green("\n  Capy is awake.\n")));
     console.log(`  Studio: ${pc.cyan(studio.url)}`);
-    console.log(`  Fixture: ${pc.dim(getDemoFixturePath())}\n`);
+    console.log(`  Fixture: ${pc.dim(getDemoFixturePath(options.quick ? "quick" : "shop"))}\n`);
     const run = studio.startRun({
       recipeId: jestToVitestRecipe.id,
-      targetPath: getDemoFixturePath(),
+      targetPath,
     });
     console.log(`  Run: ${pc.dim(run.runId)}\n`);
     if (options.open) await openBrowser(`${studio.url}/?run=${run.runId}`);
@@ -63,7 +65,12 @@ program
       repo: string,
       options: { recipe: string; maxAiFiles: string; maxAiRounds: string; maxBudget: string },
     ) => {
-      const target = repo === "demo" ? getDemoFixturePath() : path.resolve(repo);
+      const target =
+        repo === "demo" || repo === "quick"
+          ? getDemoFixturePath("quick")
+          : repo === "shop"
+            ? getDemoFixturePath("shop")
+            : path.resolve(repo);
       if (!fs.existsSync(target)) {
         console.error(pc.red(`No such directory: ${target}`));
         process.exitCode = 1;
@@ -115,6 +122,7 @@ program
       checks.push(["Fireworks key", false, error instanceof Error ? error.message : String(error)]);
     }
     checks.push(["demo fixture", fs.existsSync(getDemoFixturePath()), getDemoFixturePath()]);
+    checks.push(["shop fixture", fs.existsSync(getDemoFixturePath("shop")), getDemoFixturePath("shop")]);
     checks.push(["studio build", fs.existsSync(path.resolve("apps/studio/dist/index.html")), "apps/studio/dist"]);
     for (const [name, ok, detail] of checks) {
       console.log(`${ok ? pc.green("✓") : pc.red("✗")} ${name.padEnd(16)} ${pc.dim(detail)}`);

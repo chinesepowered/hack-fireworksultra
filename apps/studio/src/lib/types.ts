@@ -112,6 +112,7 @@ export type Health = {
   model: string;
   providers: string;
   fixturePath: string;
+  fixtures?: { quick: string; shop: string };
 };
 
 export type RecipeInfo = {
