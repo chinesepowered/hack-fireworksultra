@@ -17,7 +17,7 @@ Large codebase migrations — moving a 33-file Jest suite to Vitest, dragging a 
 </p>
 
 <p align="center">
-  <b>Demo video</b> (3:25, 1080p, live run + walkthrough): <code>video/out/capy-demo.mp4</code> · script in <a href="docs/demo-script.md">docs/demo-script.md</a> · reproducible pipeline in <code>video/</code><br/>
+  <b>Demo video</b> — 3:25, 1080p, live run + walkthrough (uploaded with the HackerSquad submission) · script in <a href="docs/demo-script.md">docs/demo-script.md</a> · reproducible pipeline in <code>video/</code><br/>
   <b>Pitch deck:</b> <a href="pitch/capy-pitch.pdf">pitch/capy-pitch.pdf</a>
 </p>
 
@@ -144,7 +144,7 @@ flowchart LR
 | `fixtures/legacy-jest-app` | 8 | 26 | 11 of 13 files | 2 turns (`deepseek-…-ultrafast`, `glm-5p3`) | ~$0.005 | ~$0.03 (~85% saved) | 26/26 green |
 | `fixtures/legacy-jest-hard` | 4 | 5 | 5 files | 1 turn (`glm-5p3`) | ~$0.0025 | ~$0.012 (~79% saved) | 4/5 green; 1 **pre-existing** failure flagged, not hidden |
 
-`legacy-shop` is a 5-package legacy commerce platform (catalog, cart, orders, shipping, billing) covering parameterized tests, custom matchers, fake timers, console spies, module mocks, partial mocks (`jest.requireActual`), isolated module reloads (`jest.isolateModules`), explicit `@jest/globals` imports, path aliases and snapshot tests. Reproduce the fixture with `node scripts/gen-legacy-shop.mjs`.
+`legacy-shop` is a 5-package legacy commerce platform (catalog, cart, orders, shipping, billing) covering parameterized tests, custom matchers, fake timers, console spies, module mocks, partial mocks (`jest.requireActual`), isolated module reloads (`jest.isolateModules`), explicit `@jest/globals` imports, path aliases and snapshot tests. Regenerate it with `node scripts/gen-legacy-shop.mjs` and, if you want the committed snapshots rebuilt, run `pnpm exec jest -u` once inside `fixtures/legacy-shop` (after `pnpm install --ignore-workspace`).
 
 ### Screenshots
 

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .content { flex-direction: row; align-items: center; gap: 42px; }
+    .left { flex: 0.78; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .left h1 { font-size: 72px; line-height: 0.98; }
+    .lede { font-size: 22px; line-height: 1.48; color: var(--ink-soft); max-width: 760px; margin: 0; }
+    .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge { padding: 8px 14px; border-radius: 999px; font-size: 17px; font-weight: 700; background: var(--paper); border: 1.5px solid var(--line); color: var(--ink-soft); }
+    .code { padding: 22px 24px; border-radius: 24px; background: #fffdf9; border: 1.5px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+    .code__title { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 17px; color: var(--muted); margin-bottom: 12px; }
+    .code__line { display: flex; gap: 12px; font-family: var(--mono); font-size: 19px; line-height: 1.5; border-radius: 8px; padding: 5px 9px; }
+    .del { color: #8f3c2c; background: #fbeae5; }
+    .add { color: #206240; background: #e6f6ec; }
+    .ctx { color: var(--ink-soft); background: transparent; }
+    .mark { width: 20px; flex-shrink: 0; font-weight: 800; }
+    .note { padding: 18px 22px; border-radius: 22px; background: var(--violet-soft); border: 1.5px solid #e3d3f5; color: #5a3390; font-size: 19px; line-height: 1.35; font-weight: 600; }
+    .shot { flex: 1.22; min-width: 0; }
+    .browser { border-radius: 24px; overflow: hidden; border: 1.5px solid var(--line); background: var(--paper); box-shadow: var(--shadow); display: flex; flex-direction: column; height: 780px; }
+    .browser__bar { height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 16px; background: #fffdf9; border-bottom: 1.5px solid var(--line); flex-shrink: 0; }
+    .browser__dot { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+    .browser__url { margin-left: 10px; padding: 5px 14px; background: #fff7ec; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+    .browser__img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top center; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+        <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+      </div>
+      <div class="event-pill"><span class="dot"></span>Proof in the diff</div>
+    </div>
+    <div class="content">
+      <div class="left">
+        <div class="eyebrow eyebrow--violet r" style="--d:.05s">Real AI repair</div>
+        <h1 class="r" style="--d:.12s">Not a rewrite.<br/><span class="grad">A surgical repair.</span></h1>
+        <p class="lede r" style="--d:.2s">This file stayed red after codemods because a mock factory still called the Jest loader. Nexus Auto rewrote it with Vitest's async import-original pattern.</p>
+        <div class="code r" style="--d:.28s">
+          <div class="code__title"><span>test/billing-partial-mock.test.ts</span><span>+6 / −4</span></div>
+          <div class="code__line del"><span class="mark">−</span><span>const actual = vi.requireActual(".././src/shared/http");</span></div>
+          <div class="code__line add"><span class="mark">+</span><span>const actual = (await vi.importOriginal(".././src/shared/http"))();</span></div>
+          <div class="code__line ctx"><span class="mark"></span><span>expect(typeof actual.getJson).toBe("function");</span></div>
+        </div>
+        <div class="badges r" style="--d:.34s"><span class="badge">parse-checked</span><span class="badge">must differ</span><span class="badge">size-guarded</span><span class="badge">test-verified</span></div>
+        <div class="note r" style="--d:.4s">Every AI edit is validated before it counts. If Capy can't prove it, it doesn't claim it.</div>
+      </div>
+      <div class="shot r" style="--d:.24s">
+        <div class="browser">
+          <div class="browser__bar"><span class="browser__dot" style="background:#F3B6A8"></span><span class="browser__dot" style="background:#F5D9A0"></span><span class="browser__dot" style="background:#A9D9C8"></span><span class="browser__url">Capy Studio · diff drawer</span></div>
+          <img class="browser__img" src="../../docs/images/studio-diff.png" alt="Capy Studio diff drawer showing a Jest-to-Vitest repair" />
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Capy · code-level proof</span><span>06 / 12</span></div>
+  </div>
+</body>
+</html>

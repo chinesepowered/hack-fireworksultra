@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .content { flex-direction: row; align-items: center; gap: 56px; padding-top: 18px; }
+    .left { flex: 1.06; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+    .hero-title { font-size: 224px; line-height: 0.86; letter-spacing: -0.04em; }
+    .hero-tag { font-family: var(--display); font-size: 52px; font-weight: 700; color: var(--caramel-deep); }
+    .hero-sub { font-size: 27px; line-height: 1.45; color: var(--ink-soft); max-width: 770px; margin: 0; }
+    .badges { display: flex; gap: 14px; flex-wrap: wrap; }
+    .badge { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); font-size: 20px; font-weight: 600; color: var(--ink-soft); box-shadow: 0 8px 22px rgba(95,62,30,0.08); }
+    .badge b { color: var(--ink); }
+    .scene { position: relative; flex: 0.94; height: 740px; border-radius: 44px; background: radial-gradient(circle at 50% 78%, rgba(147,212,203,0.5), transparent 58%), linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,238,215,0.5)); border: 1.5px solid rgba(222,199,171,0.7); box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .speech { position: relative; background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px; padding: 16px 26px; font-size: 24px; color: var(--ink-soft); box-shadow: 0 8px 22px rgba(95,62,30,0.08); }
+    .speech b { color: var(--ink); }
+    .speech::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 16px; background: var(--paper); border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); transform: translateX(-50%) rotate(45deg); }
+    .mascot-wrap { width: 560px; height: 470px; }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Fireworks Ultra-fast Buildathon · Indie track · open-weight models only</div>
+  </div>
+  <div class="content">
+    <div class="left">
+      <div class="eyebrow r" style="--d:.05s">Codemods first · Nexus Auto second · Tests decide</div>
+      <h1 class="hero-title pop" style="--d:.15s">Capy</h1>
+      <div class="hero-tag r" style="--d:.28s">the calm migration agent.</div>
+      <p class="hero-sub r" style="--d:.38s">Point it at a legacy repo and a migration you've been avoiding. Capy does the mechanical bulk for free, repairs only what's genuinely hard, and hands you proof.</p>
+      <div class="badges">
+        <span class="badge r" style="--d:.48s"><b>0 tokens</b> for the boring 80%</span>
+        <span class="badge r" style="--d:.56s"><b>model: auto</b> for the gnarly 20%</span>
+        <span class="badge r" style="--d:.64s"><b>97/97</b> tests as the receipt</span>
+      </div>
+    </div>
+    <div class="scene fade" style="--d:.2s">
+      <div class="speech"><b>Hi, I'm Capy.</b> I'll soak while the tests run.</div>
+      <div class="mascot-wrap">
+        <svg viewBox="0 0 260 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="capyBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CE9A69"/><stop offset="1" stop-color="#A9703F"/></linearGradient>
+            <linearGradient id="capyWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93D4CB"/><stop offset="1" stop-color="#54ACA3"/></linearGradient>
+            <radialGradient id="capyYuzu" cx="0.35" cy="0.3" r="1"><stop offset="0" stop-color="#FFC96E"/><stop offset="1" stop-color="#EF9A2E"/></radialGradient>
+            <clipPath id="capyPool"><ellipse cx="130" cy="184" rx="106" ry="30"/></clipPath>
+          </defs>
+          <g class="capy-steam"><path class="wisp wisp-1" d="M96 52 q12 -14 0 -30 q-10 -13 4 -26"/><path class="wisp wisp-2" d="M132 44 q12 -14 0 -30 q-10 -13 4 -26"/><path class="wisp wisp-3" d="M166 52 q12 -14 0 -30 q-10 -13 4 -26"/></g>
+          <ellipse cx="130" cy="184" rx="106" ry="30" fill="url(#capyWater)" opacity="0.9"/>
+          <g class="capy-body">
+            <ellipse class="ear" cx="88" cy="61" rx="9" ry="7" fill="#8E5C31"/><ellipse class="ear" cx="172" cy="61" rx="9" ry="7" fill="#8E5C31"/>
+            <ellipse cx="88" cy="62" rx="4.5" ry="3.5" fill="#6E4523"/><ellipse cx="172" cy="62" rx="4.5" ry="3.5" fill="#6E4523"/>
+            <ellipse cx="130" cy="146" rx="69" ry="50" fill="url(#capyBody)"/><rect x="82" y="61" width="96" height="74" rx="33" fill="url(#capyBody)"/>
+            <rect x="97" y="102" width="66" height="33" rx="17" fill="#EFCFA6"/><ellipse cx="130" cy="112" rx="10.5" ry="5.5" fill="#54371F"/>
+            <path d="M120 125 q10 6 20 0" stroke="#54371F" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M101 91 q7 -9 14 0" stroke="#31200F" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M145 91 q7 -9 14 0" stroke="#31200F" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+            <ellipse cx="90" cy="105" rx="8.5" ry="5" fill="#E58C6A" opacity="0.42"/><ellipse cx="170" cy="105" rx="8.5" ry="5" fill="#E58C6A" opacity="0.42"/>
+            <ellipse class="paw" cx="88" cy="168" rx="17" ry="11" fill="#B5814F"/><ellipse class="paw" cx="172" cy="168" rx="17" ry="11" fill="#B5814F"/>
+          </g>
+          <g clip-path="url(#capyPool)"><ellipse cx="130" cy="200" rx="124" ry="36" fill="url(#capyWater)"/><ellipse class="ripple ripple-1" cx="130" cy="176" rx="58" ry="10" fill="none" stroke="#FFF" stroke-opacity="0.55" stroke-width="2.5"/><ellipse class="ripple ripple-2" cx="130" cy="176" rx="58" ry="10" fill="none" stroke="#FFF" stroke-opacity="0.4" stroke-width="2"/><ellipse class="ripple ripple-3" cx="130" cy="176" rx="58" ry="10" fill="none" stroke="#FFF" stroke-opacity="0.3" stroke-width="1.5"/></g>
+          <g class="capy-yuzu"><circle cx="130" cy="54" r="13.5" fill="url(#capyYuzu)"/><path d="M130 41.5 q11 -9 18 -2 q-9 7 -18 2" fill="#6FA85C"/><circle cx="124" cy="49" r="3.6" fill="#FFF6E3" opacity="0.55"/></g>
+          <g class="capy-sparkles"><path class="spark spark-1" d="M46 96 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#F2A33C"/><path class="spark spark-2" d="M216 110 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#F2A33C"/><path class="spark spark-3" d="M60 160 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#8FD0C8"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Capy · the calm migration agent</span><span>01 / 12</span></div>
+</div>
+</body>
+</html>

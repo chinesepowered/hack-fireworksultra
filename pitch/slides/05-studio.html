@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .content { gap: 14px; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; }
+    .head h1 { font-size: 58px; margin-top: 10px; }
+    .head p { margin: 0 0 4px; max-width: 620px; font-size: 20px; line-height: 1.35; color: var(--ink-soft); text-align: right; }
+    .row { display: flex; gap: 26px; align-items: center; flex: 1; min-height: 0; margin-top: 10px; }
+    .shot { flex: 1.68; min-width: 0; }
+    .browser { border-radius: 24px; overflow: hidden; border: 1.5px solid var(--line); background: var(--paper); box-shadow: var(--shadow); display: flex; flex-direction: column; height: 686px; }
+    .browser__bar { height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 16px; background: #fffdf9; border-bottom: 1.5px solid var(--line); flex-shrink: 0; }
+    .browser__dot { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+    .browser__url { margin-left: 10px; padding: 5px 14px; background: #fff7ec; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+    .browser__img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top center; }
+    .features { flex: 0.72; min-width: 0; display: grid; grid-template-columns: 1fr; gap: 11px; }
+    .feature { padding: 17px 20px; border-radius: 22px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 10px 24px rgba(95,62,30,0.07); display: flex; gap: 14px; align-items: flex-start; }
+    .feature__icon { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; font-size: 20px; font-weight: 800; }
+    .feature__title { font-family: var(--display); font-size: 22px; line-height: 1.1; }
+    .feature__body { font-size: 17px; color: var(--ink-soft); line-height: 1.25; margin-top: 3px; }
+    .f--teal .feature__icon { background: var(--teal-soft); color: var(--teal); }
+    .f--caramel .feature__icon { background: var(--caramel-soft); color: var(--caramel-deep); }
+    .f--violet .feature__icon { background: var(--violet-soft); color: var(--violet); }
+    .f--green .feature__icon { background: var(--green-soft); color: var(--green); }
+    .f--yuzu .feature__icon { background: var(--yuzu-soft); color: #c27616; }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Product · Capy Studio</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div>
+        <div class="eyebrow r" style="--d:.05s">Live dashboard</div>
+        <h1 class="r" style="--d:.12s">Watch the migration happen <span class="grad">without opening a terminal.</span></h1>
+      </div>
+      <p class="r" style="--d:.2s">Studio turns a long-running migration into a calm, legible stream of work, tests, models and savings.</p>
+    </div>
+    <div class="row">
+      <div class="shot r" style="--d:.26s">
+        <div class="browser">
+          <div class="browser__bar">
+            <span class="browser__dot" style="background:#F3B6A8"></span><span class="browser__dot" style="background:#F5D9A0"></span><span class="browser__dot" style="background:#A9D9C8"></span>
+      <span class="browser__url">localhost:8787 · legacy-shop</span>
+          </div>
+          <img class="browser__img" src="../../docs/images/studio-live.png" alt="Capy Studio live migration dashboard" />
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature f--teal r" style="--d:.34s"><span class="feature__icon">▦</span><div><div class="feature__title">Migration queue</div><div class="feature__body">42 units · 39 token-free codemods · 1 for AI</div></div></div>
+        <div class="feature f--violet r" style="--d:.4s"><span class="feature__icon">✦</span><div><div class="feature__title">Streaming Nexus Auto output</div><div class="feature__body">Every turn and served-model badge, in order</div></div></div>
+        <div class="feature f--caramel r" style="--d:.46s"><span class="feature__icon">◷</span><div><div class="feature__title">Phase rail &amp; live counts</div><div class="feature__body">Workspace → baseline → codemod → repair → report</div></div></div>
+        <div class="feature f--green r" style="--d:.52s"><span class="feature__icon">✓</span><div><div class="feature__title">Tests and cost panel</div><div class="feature__body">Before/after counts, actual cost, Opus estimate, savings</div></div></div>
+        <div class="feature f--yuzu r" style="--d:.58s"><span class="feature__icon">☰</span><div><div class="feature__title">Diff &amp; report drawers</div><div class="feature__body">Inspect the patch, then download it when convinced</div></div></div>
+        <div class="feature f--teal r" style="--d:.64s"><span class="feature__icon">☃</span><div><div class="feature__title">Animated Capy mascot</div><div class="feature__body">Because migrations don't have to feel like panic</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Capy · Capy Studio live dashboard</span><span>05 / 12</span></div>
+</div>
+</body>
+</html>

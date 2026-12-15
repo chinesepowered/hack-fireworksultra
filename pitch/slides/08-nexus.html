@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .content { gap: 16px; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+    .head h1 { font-size: 72px; margin-top: 12px; }
+    .head p { margin: 0 0 5px; max-width: 620px; font-size: 21px; line-height: 1.38; color: var(--ink-soft); text-align: right; }
+    .row { display: flex; gap: 18px; flex: 1; margin-top: 12px; min-height: 0; }
+    .left { flex: 1.18; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .right { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); gap: 12px; min-width: 0; }
+    .flow { display: flex; align-items: stretch; gap: 10px; }
+    .node { flex: 1; padding: 22px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 10px 28px rgba(95,62,30,0.08); display: flex; flex-direction: column; justify-content: center; gap: 6px; text-align: center; }
+    .node__label { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .node__main { font-family: var(--display); font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.08; }
+    .node__sub { font-size: 17px; color: var(--ink-soft); line-height: 1.25; }
+    .node--violet { border-top: 7px solid var(--violet); }
+    .node--violet .node__main { color: var(--violet); }
+    .node--teal { border-top: 7px solid var(--teal); }
+    .node--teal .node__main { color: var(--teal); }
+    .node--caramel { border-top: 7px solid var(--caramel); }
+    .node--caramel .node__main { color: var(--caramel-deep); }
+    .flow__arrow { width: 36px; display: grid; place-items: center; font-size: 28px; color: var(--caramel); flex-shrink: 0; }
+    .code { padding: 26px 28px; border-radius: 24px; background: #fffdf9; border: 1.5px solid var(--line); box-shadow: var(--shadow); flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; overflow: hidden; }
+    .code__title { font-family: var(--mono); font-size: 17px; color: var(--muted); display: flex; justify-content: space-between; }
+    .code__line { font-family: var(--mono); font-size: 17.5px; line-height: 1.4; display: flex; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #f0e4d2; }
+    .code__line:last-child { border-bottom: 0; }
+    .key { color: var(--caramel-deep); font-weight: 700; min-width: 180px; }
+    .val { color: var(--ink); }
+    .val--violet { color: var(--violet); }
+    .fact { padding: 20px 24px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 10px 24px rgba(95,62,30,0.07); display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .fact__title { font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1.1; }
+    .fact__body { font-size: 18px; color: var(--ink-soft); line-height: 1.3; }
+    .fact--teal { border-left: 7px solid var(--teal); }
+    .fact--caramel { border-left: 7px solid var(--caramel); }
+    .fact--violet { border-left: 7px solid var(--violet); }
+    .fact--green { border-left: 7px solid var(--green); }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Built with Fireworks Nexus</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div>
+        <div class="eyebrow eyebrow--violet r" style="--d:.05s">Open-weight only</div>
+        <h1 class="r" style="--d:.12s">One model id. <span class="grad">Open weights only.</span></h1>
+      </div>
+      <p class="r" style="--d:.2s">We built Capy with Codex connected through the Nexus CLI and runtime calls stay pinned to Nexus Auto.</p>
+    </div>
+    <div class="row">
+      <div class="left">
+        <div class="flow">
+          <div class="node node--teal r" style="--d:.24s"><span class="node__label">build</span><span class="node__main">Codex</span><span class="node__sub">connected through Nexus CLI</span></div>
+          <div class="flow__arrow r" style="--d:.28s">→</div>
+          <div class="node node--violet r" style="--d:.32s"><span class="node__label">open-weight constraint</span><span class="node__main">nexus/auto</span><span class="node__sub mono">x-nexus-providers: fireworks</span></div>
+          <div class="flow__arrow r" style="--d:.36s">→</div>
+          <div class="node node--caramel r" style="--d:.4s"><span class="node__label">runtime</span><span class="node__main">model: auto</span><span class="node__sub">Fireworks Nexus routing</span></div>
+        </div>
+        <div class="code r" style="--d:.46s">
+          <div class="code__title"><span>runtime contract</span><span>no closed models</span></div>
+          <div class="code__line"><span class="key">model</span><span class="val--violet">auto</span></div>
+          <div class="code__line"><span class="key">endpoint</span><span class="val">https://api.fireworks.ai/inference/v1/chat/completions</span></div>
+          <div class="code__line"><span class="key">providers</span><span class="val">fireworks</span></div>
+          <div class="code__line"><span class="key">receipt</span><span class="val">served model + usage.cost per response</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="fact fact--teal r" style="--d:.5s"><span class="fact__title">No model-selection logic</span><span class="fact__body">Capy asks for <b>auto</b>; Nexus chooses the open-weight model per turn.</span></div>
+        <div class="fact fact--violet r" style="--d:.56s"><span class="fact__title">No Anthropic or OpenAI keys</span><span class="fact__body">No closed models. No fallback path around the constraint.</span></div>
+        <div class="fact fact--caramel r" style="--d:.62s"><span class="fact__title">Ultra-fast models</span><span class="fact__body">Repairs stream fast enough to watch in Studio.</span></div>
+        <div class="fact fact--green r" style="--d:.68s"><span class="fact__title">Every turn has a receipt</span><span class="fact__body">Served model, token use and cost are returned with the response.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Capy · built with Fireworks Nexus</span><span>08 / 12</span></div>
+</div>
+</body>
+</html>

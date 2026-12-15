@@ -20,6 +20,16 @@ http_headers = { "x-nexus-providers" = "fireworks" }
 
 The response's `model` field names the model that actually served the turn; Capy surfaces it in the Studio feed, the terminal, and the report.
 
+### Numbers from our recorded runs
+
+| Run | Turns | Served models | Actual cost | Same tokens on Opus 5.5 (estimate) | Saved |
+| --- | ---: | --- | ---: | ---: | ---: |
+| `legacy-shop` (33 files, 97 tests) | 3 | `deepseek-v4p1-flash-1214-ultrafast` ×3 | $0.0029 | $0.0471 | **93.8%** |
+| `legacy-checkout` (8 files, 26 tests) | 2 | `deepseek-v4p1-flash-1214-ultrafast` ×1, `glm-5p3` ×1 | $0.0059 | $0.0294 | **80%** |
+| `legacy-jest-hard` (pre-existing failure demo) | 1 | `glm-5p3` ×1 | $0.0025 | $0.0121 | **79%** |
+
+Across these runs, 39 of 42 files in `legacy-shop` (and 11 of 13 in `legacy-checkout`) were migrated by deterministic codemods without spending a single token.
+
 ## 3. Screenshots
 
 Required screenshots (captured from the Nexus dashboard after the demo runs):

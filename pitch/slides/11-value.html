@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .content { gap: 14px; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+    .head h1 { font-size: 70px; margin-top: 12px; max-width: 1320px; }
+    .row { display: flex; gap: 24px; margin-top: 16px; flex: 1; min-height: 0; }
+    .values { flex: 1.08; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .value { flex: 1; padding: 22px 26px; display: flex; gap: 20px; align-items: center; }
+    .value__icon { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; flex-shrink: 0; font-family: var(--display); font-size: 28px; font-weight: 800; }
+    .value__title { font-family: var(--display); font-size: 29px; line-height: 1.08; }
+    .value__body { font-size: 19px; line-height: 1.36; color: var(--ink-soft); margin-top: 4px; }
+    .v1 .value__icon { background: var(--teal-soft); color: var(--teal); }
+    .v2 .value__icon { background: var(--green-soft); color: var(--green); }
+    .v3 .value__icon { background: var(--caramel-soft); color: var(--caramel-deep); }
+    .roadmap { flex: 0.92; padding: 26px 30px; display: flex; flex-direction: column; gap: 0; min-width: 0; }
+    .roadmap h3 { font-family: var(--display); font-size: 30px; margin: 0 0 16px; line-height: 1.05; }
+    .phase { display: flex; gap: 18px; flex: 1; position: relative; padding-bottom: 14px; }
+    .phase:last-child { padding-bottom: 0; }
+    .phase__rail { width: 22px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .phase__dot { width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--paper); box-shadow: 0 0 0 2px currentColor; background: currentColor; margin-top: 3px; flex-shrink: 0; }
+    .phase__line { width: 3px; flex: 1; background: var(--line); margin-top: 6px; border-radius: 99px; }
+    .phase:last-child .phase__line { display: none; }
+    .phase__content { padding-bottom: 6px; }
+    .phase__label { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .phase__title { font-family: var(--display); font-size: 27px; font-weight: 700; line-height: 1.08; margin-top: 4px; }
+    .phase__body { font-size: 18px; color: var(--ink-soft); line-height: 1.34; margin-top: 5px; }
+    .now { color: var(--teal); } .next { color: var(--violet); } .later { color: var(--caramel, var(--caramel)); }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>User value &amp; roadmap</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div>
+        <div class="eyebrow eyebrow--green r" style="--d:.05s">Why it matters</div>
+        <h1 class="r" style="--d:.12s">Senior-engineer weeks, <span class="grad">off the roadmap.</span></h1>
+      </div>
+    </div>
+    <div class="row">
+      <div class="values">
+        <div class="card value v1 r" style="--d:.24s">
+          <span class="value__icon">↗</span>
+          <div><div class="value__title">Unblocks deferred migrations</div><div class="value__body">Turns a month-long, low-glamour cleanup into a safe run that finishes while you watch — and hands back a patch you can inspect.</div></div>
+        </div>
+        <div class="card value v2 r" style="--d:.3s">
+          <span class="value__icon">¢</span>
+          <div><div class="value__title">Fractions of a cent in AI spend</div><div class="value__body">$0.0029 of Nexus Auto spend on the flagship 97-test migration: 93.8% below the $0.0471 Opus 5.5 estimate.</div></div>
+        </div>
+        <div class="card value v3 r" style="--d:.36s">
+          <span class="value__icon">⌂</span>
+          <div><div class="value__title">Works on any local repo</div><div class="value__body">Safe workspace, deterministic codemods first, bounded AI second, and a git-apply-ready patch + report + savings receipt.</div></div>
+        </div>
+      </div>
+      <div class="card roadmap r" style="--d:.3s">
+        <h3>What's next</h3>
+        <div class="phase now">
+          <div class="phase__rail"><span class="phase__dot"></span><span class="phase__line"></span></div>
+          <div class="phase__content"><div class="phase__label">now</div><div class="phase__title">Jest → Vitest + Studio</div><div class="phase__body">Flagship and edge-case fixtures verified; live dashboard with streaming turns and receipts.</div></div>
+        </div>
+        <div class="phase next">
+          <div class="phase__rail"><span class="phase__dot"></span><span class="phase__line"></span></div>
+          <div class="phase__content"><div class="phase__label">next recipes</div><div class="phase__title">More migrations, same engine</div><div class="phase__body">Mocha/Chai → Vitest, CommonJS → ESM, and legacy code → TypeScript.</div></div>
+        </div>
+        <div class="phase later">
+          <div class="phase__rail"><span class="phase__dot"></span><span class="phase__line"></span></div>
+          <div class="phase__content"><div class="phase__label">later</div><div class="phase__title">From local tool to team habit</div><div class="phase__body">CI/PR mode for automated migration checks, plus org savings dashboards.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Capy · user value &amp; roadmap</span><span>11 / 12</span></div>
+</div>
+</body>
+</html>

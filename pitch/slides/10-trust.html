@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .content { gap: 14px; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+    .head h1 { font-size: 72px; margin-top: 12px; }
+    .head p { margin: 0 0 5px; max-width: 640px; font-size: 21px; line-height: 1.38; color: var(--ink-soft); text-align: right; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; flex: 1; min-height: 0; }
+    .trust { padding: 24px 26px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+    .trust__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .trust__icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-family: var(--display); font-size: 22px; font-weight: 800; flex-shrink: 0; }
+    .trust__kicker { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .trust h3 { font-family: var(--display); font-size: 30px; line-height: 1.08; margin: 0; }
+    .trust p { font-size: 19px; line-height: 1.38; color: var(--ink-soft); margin: 0; }
+    .trust .mono { font-size: 16px; color: var(--muted); margin-top: auto; }
+    .t1 { border-top: 7px solid var(--teal); } .t1 .trust__icon { background: var(--teal-soft); color: var(--teal); }
+    .t2 { border-top: 7px solid var(--caramel); } .t2 .trust__icon { background: var(--caramel-soft); color: var(--caramel-deep); }
+    .t3 { border-top: 7px solid var(--violet); } .t3 .trust__icon { background: var(--violet-soft); color: var(--violet); }
+    .t4 { border-top: 7px solid var(--yuzu); } .t4 .trust__icon { background: var(--yuzu-soft); color: #bd7218; }
+    .t5 { border-top: 7px solid var(--green); } .t5 .trust__icon { background: var(--green-soft); color: var(--green); }
+    .t6 { border-top: 7px solid var(--caramel-deep); } .t6 .trust__icon { background: var(--caramel-soft); color: var(--caramel-deep); }
+    .strip { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 24px; border-radius: 22px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 8px 22px rgba(95,62,30,0.06); font-size: 21px; font-weight: 650; color: var(--ink); }
+    .strip span:last-child { font-family: var(--mono); font-size: 17px; color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>Failure handling &amp; trust</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div>
+        <div class="eyebrow eyebrow--caramel r" style="--d:.05s">Trust by construction</div>
+        <h1 class="r" style="--d:.12s">Isolation over <span class="grad">hallucination.</span></h1>
+      </div>
+      <p class="r" style="--d:.2s">A migration agent is only useful if you can trust what it says is done. Capy is designed to know when to stop.</p>
+    </div>
+    <div class="grid">
+      <div class="card trust t1 r" style="--d:.24s">
+        <div class="trust__top"><span class="trust__icon">01</span><span class="trust__kicker">oracle</span></div>
+        <h3>Baseline before AI</h3>
+        <p>Pre-existing red tests are detected on the untouched suite, flagged for a human, and never sent to a model.</p>
+        <span class="mono">legacy-jest-hard: 1 failure flagged · 0 tokens</span>
+      </div>
+      <div class="card trust t2 r" style="--d:.3s">
+        <div class="trust__top"><span class="trust__icon">02</span><span class="trust__kicker">gate</span></div>
+        <h3>Validation before application</h3>
+        <p>Every AI rewrite must parse, must actually differ, and must pass size guards before it can touch the workspace.</p>
+        <span class="mono">parse · must differ · size guards</span>
+      </div>
+      <div class="card trust t3 r" style="--d:.36s">
+        <div class="trust__top"><span class="trust__icon">03</span><span class="trust__kicker">limits</span></div>
+        <h3>Bounded repair loops</h3>
+        <p>Per-file attempts, repair rounds, a USD budget and a no-progress stop keep the agent from spinning.</p>
+        <span class="mono">attempts · rounds · USD cap · stop</span>
+      </div>
+      <div class="card trust t4 r" style="--d:.42s">
+        <div class="trust__top"><span class="trust__icon">04</span><span class="trust__kicker">honesty</span></div>
+        <h3>Isolation over hallucination</h3>
+        <p>Anything Capy can't prove green is isolated and called out for a human — never papered over with a confident claim.</p>
+        <span class="mono">unproven → human review</span>
+      </div>
+      <div class="card trust t5 r" style="--d:.48s">
+        <div class="trust__top"><span class="trust__icon">05</span><span class="trust__kicker">degraded mode</span></div>
+        <h3>No key? Still useful</h3>
+        <p>Without a Fireworks key, Capy still runs codemods and verification. AI repair is the optional last mile.</p>
+        <span class="mono">deterministic path works standalone</span>
+      </div>
+      <div class="card trust t6 r" style="--d:.54s">
+        <div class="trust__top"><span class="trust__icon">06</span><span class="trust__kicker">real repos</span></div>
+        <h3>Hardened for messy installs</h3>
+        <p>Lockfile reuse, install fallbacks and a git worktree or temp copy keep real repositories safe while dependencies settle.</p>
+        <span class="mono">lockfile reuse · install fallbacks</span>
+      </div>
+    </div>
+    <div class="strip r" style="--d:.6s"><span>Every claim is backed by a test result, a served-model receipt, or an explicit human flag.</span><span>no vibes-based “done”</span></div>
+  </div>
+  <div class="footer"><span>Capy · failure handling &amp; trust</span><span>10 / 12</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .content { gap: 20px; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+    .head h1 { font-size: 72px; margin-top: 14px; }
+    .head p { margin: 0 0 6px; max-width: 620px; font-size: 22px; line-height: 1.4; color: var(--ink-soft); text-align: right; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; margin-top: 12px; flex: 1; }
+    .solution { padding: 28px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+    .phase { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .phase__num { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 26px; }
+    .phase__tag { font-size: 15px; font-weight: 700; padding: 6px 12px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .solution h2 { font-family: var(--display); font-size: 35px; line-height: 1.08; margin: 4px 0 0; }
+    .solution p { font-size: 20px; line-height: 1.42; color: var(--ink-soft); margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .chip { padding: 7px 12px; border-radius: 999px; font-size: 15px; font-weight: 700; }
+    .s1 { border-top: 7px solid var(--teal); }
+    .s1 .phase__num, .s1 .chip { background: var(--teal-soft); color: var(--teal); }
+    .s1 .phase__tag { background: var(--teal-soft); color: var(--teal); }
+    .s2 { border-top: 7px solid var(--violet); }
+    .s2 .phase__num, .s2 .chip { background: var(--violet-soft); color: var(--violet); }
+    .s2 .phase__tag { background: var(--violet-soft); color: var(--violet); }
+    .s3 { border-top: 7px solid var(--green); }
+    .s3 .phase__num, .s3 .chip { background: var(--green-soft); color: var(--green); }
+    .s3 .phase__tag { background: var(--green-soft); color: var(--green); }
+    .bottom { display: flex; align-items: center; gap: 16px; padding: 18px 26px; border-radius: 24px; background: var(--caramel-soft); border: 1.5px solid #efd6b7; color: var(--caramel-deep); font-size: 23px; font-weight: 650; }
+    .bottom b { color: var(--ink); }
+    .bottom .mono { margin-left: auto; font-size: 18px; color: rgba(94,54,21,0.75); }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>The solution</div>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div>
+        <div class="eyebrow r" style="--d:.05s">Three rules Capy never breaks</div>
+        <h1 class="r" style="--d:.12s">Deterministic first. <span class="grad">AI second.</span> Tests as the receipt.</h1>
+      </div>
+      <p class="r" style="--d:.2s">Capy doesn't ask a model to re-imagine your repository. It spends tokens only where mechanical edits can't finish the job.</p>
+    </div>
+    <div class="grid">
+      <div class="card solution s1 r" style="--d:.24s">
+        <div class="phase"><span class="phase__num">01</span><span class="phase__tag">zero guessing</span></div>
+        <h2>Run the baseline, codemod the bulk</h2>
+        <p>The existing suite runs first and becomes the oracle. AST codemods rewrite imports, mocks, timers, config and scripts at zero token cost.</p>
+        <div class="chips"><span class="chip">Jest baseline</span><span class="chip">AST codemods</span><span class="chip">0 tokens</span></div>
+      </div>
+      <div class="card solution s2 r" style="--d:.32s">
+        <div class="phase"><span class="phase__num">02</span><span class="phase__tag">bounded AI</span></div>
+        <h2>Send only still-failing files to Nexus Auto</h2>
+        <p>The gnarly 20% gets a model. Each AI rewrite is validated before it can count, with attempts, rounds and a real USD budget.</p>
+        <div class="chips"><span class="chip">model: auto</span><span class="chip">parse checks</span><span class="chip">USD cap</span></div>
+      </div>
+      <div class="card solution s3 r" style="--d:.4s">
+        <div class="phase"><span class="phase__num">03</span><span class="phase__tag">proof over vibes</span></div>
+        <h2>Prove it green, then ship the receipt</h2>
+        <p>Capy re-runs the suite, isolates anything it can't prove, and returns a git-apply-ready patch plus a report and savings receipt.</p>
+        <div class="chips"><span class="chip">Vitest green</span><span class="chip">report.md</span><span class="chip">capy.patch</span></div>
+      </div>
+    </div>
+    <div class="bottom r" style="--d:.48s"><span><b>Safe workspace:</b> git worktree or temp copy — your source checkout is never touched.</span><span class="mono">deterministic · validated · reversible</span></div>
+  </div>
+  <div class="footer"><span>Capy · the calm migration agent</span><span>03 / 12</span></div>
+</div>
+</body>
+</html>

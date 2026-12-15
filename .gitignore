@@ -13,3 +13,7 @@ __jest_results__/
 
 # video build artifacts (keep scripts, ignore renders)
 video/out/
+
+# pitch build intermediates
+pitch/.tmp/
+pitch/node_modules/

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .content { flex-direction: row; gap: 56px; align-items: center; }
+    .left { flex: 1.02; display: flex; flex-direction: column; gap: 22px; }
+    .left h1 { font-size: 94px; line-height: 0.98; }
+    .lede { font-size: 26px; line-height: 1.5; color: var(--ink-soft); max-width: 810px; margin: 0; }
+    .stats { display: flex; gap: 14px; margin-top: 10px; }
+    .stat { flex: 1; padding: 24px; border-radius: 26px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 10px 26px rgba(95,62,30,0.08); }
+    .stat__num { font-family: var(--display); font-size: 46px; font-weight: 800; line-height: 1; }
+    .stat__label { font-size: 19px; font-weight: 600; color: var(--ink-soft); margin-top: 7px; line-height: 1.25; }
+    .right { flex: 0.98; display: flex; flex-direction: column; gap: 18px; }
+    .pain { display: flex; gap: 20px; padding: 26px 28px; border-radius: 26px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 10px 28px rgba(95,62,30,0.08); align-items: flex-start; }
+    .pain__icon { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; flex-shrink: 0; font-size: 28px; font-weight: 800; }
+    .pain__title { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.12; }
+    .pain__body { font-size: 20px; color: var(--ink-soft); line-height: 1.35; margin-top: 5px; }
+    .strip { position: absolute; left: 84px; right: 84px; bottom: 84px; display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; border-radius: 22px; background: linear-gradient(92deg, #effaf2, #fffdf7 55%, #fff2df); border: 1.5px solid #cfe8d8; font-size: 22px; font-weight: 600; color: var(--ink); }
+    .strip b { color: var(--green); }
+    .stat--caramel .stat__num { color: var(--caramel-deep); }
+    .stat--violet .stat__num { color: var(--violet); }
+    .stat--red .stat__num { color: var(--red); }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand__mark"><svg width="42" height="42" viewBox="0 0 32 32"><ellipse cx="8" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="24" cy="10" rx="4" ry="3.2" fill="#8E5C31"/><ellipse cx="16" cy="18" rx="13" ry="11" fill="#C08A5A"/><ellipse cx="16" cy="20" rx="7.5" ry="6" fill="#EFCFA6"/><ellipse cx="16" cy="17" rx="2.6" ry="1.9" fill="#54371F"/><circle cx="10.5" cy="14" r="1.5" fill="#31200F"/><circle cx="21.5" cy="14" r="1.5" fill="#31200F"/><circle cx="16" cy="5.5" r="3.6" fill="#F2A33C"/><path d="M16 2.5 q2.6 -2 4.4 -0.4 q-2.2 1.7 -4.4 0.4" fill="#6FA85C"/></svg></span>
+      <div><div class="brand__name">Capy</div><div class="brand__tag">the calm migration agent</div></div>
+    </div>
+    <div class="event-pill"><span class="dot"></span>The problem</div>
+  </div>
+  <div class="content">
+    <div class="left">
+      <div class="eyebrow eyebrow--caramel r" style="--d:.05s">Why migrations get deferred</div>
+      <h1 class="r" style="--d:.12s">Big migrations get <span class="grad">deferred for years.</span></h1>
+      <p class="lede r" style="--d:.22s">A 33-file Jest suite should move to Vitest. A legacy app should move to TypeScript. Instead, the work waits — because it feels huge, tedious, and easy to get subtly wrong.</p>
+      <div class="stats">
+        <div class="stat stat--caramel r" style="--d:.3s"><div class="stat__num">80%</div><div class="stat__label">mechanical edits everyone dreads</div></div>
+        <div class="stat stat--violet r" style="--d:.36s"><div class="stat__num">20%</div><div class="stat__label">genuinely gnarly edge cases</div></div>
+        <div class="stat stat--red r" style="--d:.42s"><div class="stat__num">0%</div><div class="stat__label">worth a senior engineer's month</div></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="pain r" style="--d:.32s">
+        <div class="pain__icon" style="background: var(--caramel-soft); color: var(--caramel-deep);">✎</div>
+        <div><div class="pain__title">Mostly mechanical</div><div class="pain__body">imports · mocks · timers · config · package scripts · snapshot keys</div></div>
+      </div>
+      <div class="pain r" style="--d:.4s">
+        <div class="pain__icon" style="background: var(--violet-soft); color: var(--violet);">✦</div>
+        <div><div class="pain__title">Hard in the tail</div><div class="pain__body">hoisted mock factories · module isolation · ESM / CJS interop</div></div>
+      </div>
+      <div class="pain r" style="--d:.48s">
+        <div class="pain__icon" style="background: var(--red-soft); color: var(--red);">!</div>
+        <div><div class="pain__title">Generic agents rewrite everything</div><div class="pain__body">slow · expensive · no real proof that anything still works</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="strip r" style="--d:.56s"><span>Capy's answer: <b>deterministic codemods first</b>, <b>Nexus Auto second</b>, <b>tests as the receipt</b>.</span><span class="mono" style="font-size: 18px; color: var(--muted);">capy · 02</span></div>
+  <div class="footer"><span>Capy · the calm migration agent</span><span>02 / 12</span></div>
+</div>
+</body>
+</html>
