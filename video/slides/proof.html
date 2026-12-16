@@ -14,7 +14,7 @@
   .dot { width: 11px; height: 11px; border-radius: 50%; }
   .dot--r { background: #e8846f; } .dot--y { background: #f2c14e; } .dot--g { background: #7fc48f; }
   .shot__url { margin-left: 8px; font-family: var(--mono); font-size: 16px; color: var(--muted); }
-  .shot img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .shot img { width: 100%; height: 420px; object-fit: contain; object-position: top center; border-radius: 14px; border: 1px solid var(--line); display: block; background: #fff; }
   .shot__caption { display: flex; align-items: flex-start; gap: 10px; font-size: 19px; line-height: 1.4; color: var(--ink-soft); padding: 0 4px; }
   .shot__caption b { color: var(--ink); }
   .tag { flex-shrink: 0; padding: 4px 11px; border-radius: 999px; font-size: 15px; font-weight: 700; }
@@ -47,12 +47,12 @@
       <div class="shot r" style="--d:.45s">
         <div class="shot__bar"><span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span><span class="shot__url">nexus.fireworks.ai/routing · Analytics</span></div>
         <img src="docs/images/nexus-analytics.png" alt="Nexus Analytics" />
-        <div class="shot__caption"><span class="tag tag--teal">Analytics</span><span><b>Dec 15 · 129.25M tokens</b> across <span class="mono">deepseek-v4p1-flash</span> and <span class="mono">glm-5p3</span> — all open-weight.</span></div>
+        <div class="shot__caption"><span class="tag tag--teal">Analytics</span><span><b>Dec 15–16 · 355.29M tokens</b> across <span class="mono">deepseek-v4p1-flash</span>, <span class="mono">glm-5p3</span> and <span class="mono">kimi-k3p1-pro</span> — all open-weight.</span></div>
       </div>
       <div class="shot r" style="--d:.65s">
         <div class="shot__bar"><span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span><span class="shot__url">nexus.fireworks.ai/savings</span></div>
         <img src="docs/images/nexus-savings.png" alt="Nexus Savings" />
-        <div class="shot__caption"><span class="tag tag--green">Savings</span><span><b>$19 saved this month</b> · 97% cache hit rate · <b>$2 vs est. $20</b> on Claude Opus 5.5.</span></div>
+        <div class="shot__caption"><span class="tag tag--green">Savings</span><span><b>$70 saved this month</b> · 96% cache hit rate · <b>$6 vs est. $76</b> on Claude Opus 5.5.</span></div>
       </div>
     </div>
     <div class="strip">
