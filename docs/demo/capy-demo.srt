@@ -1,0 +1,143 @@
+1
+00:00:00,450 --> 00:00:08,670
+Meet Capy: the calm migration agent. Point it at a legacy repo,
+take a hot-spring break, and come back to green tests.
+
+2
+00:00:09,570 --> 00:00:12,010
+Big migrations get put off for years.
+
+3
+00:00:12,010 --> 00:00:21,176
+Moving a huge Jest suite to Vitest, or a legacy codebase to
+TypeScript, is tedious, risky, and mostly mechanical. Doing it
+by hand is slow.
+
+4
+00:00:21,176 --> 00:00:31,397
+Throwing a general coding agent at it is expensive and hard to
+trust: it rewrites hundreds of files, and gives you no real
+proof that anything still works.
+
+5
+00:00:32,297 --> 00:00:39,807
+Capy splits the work the way a good engineer would. First, it
+runs your existing test suite to record a baseline.
+
+6
+00:00:39,807 --> 00:00:50,109
+Then deterministic AST codemods do the boring eighty percent —
+imports, mocks, timers, config, package scripts, even Jest
+snapshot keys — with zero tokens.
+
+7
+00:00:50,109 --> 00:00:57,952
+Only files that still fail go to Fireworks Nexus Auto, one file
+per turn, with strict validation and a bounded budget.
+
+8
+00:00:57,952 --> 00:01:05,130
+Finally, your tests decide what's done. Everything runs in a
+safe workspace; your checkout is never touched.
+
+9
+00:01:06,030 --> 00:01:12,813
+Capy was built with Codex connected through Nexus, using Nexus
+Auto in open-weight-only mode.
+
+10
+00:01:12,813 --> 00:01:22,660
+Inside the product, every model call uses one model id: auto. No
+provider keys, no closed models, no model-selection logic to
+maintain.
+
+11
+00:01:22,660 --> 00:01:30,318
+Nexus routes each turn, and every response tells us which open
+model served it, and exactly what it cost.
+
+12
+00:01:31,268 --> 00:01:36,698
+Let's run it live on a thirty-three file, ninety-seven test
+legacy commerce repo.
+
+13
+00:01:36,698 --> 00:01:44,809
+Capy copies it into a safe workspace and runs the original Jest
+suite: ninety-seven tests pass, that's our starting line.
+
+14
+00:01:44,809 --> 00:01:51,713
+Now the codemod pass — forty-two files updated in seconds, and
+thirty-nine of them never touch a model.
+
+15
+00:01:51,713 --> 00:01:55,065
+Under Vitest, most of the suite passes right away.
+
+16
+00:01:55,065 --> 00:02:03,980
+Three gnarly files still fail, the exact ones the codemods
+flagged: partial mocks with require actual, and an isolated
+module reload.
+
+17
+00:02:03,980 --> 00:02:13,901
+Nexus Auto streams a fix for the first file, validates it, and
+applies it. Two more turns, and the suite is green: ninety-seven
+out of ninety-seven.
+
+18
+00:02:13,901 --> 00:02:25,431
+Here's the receipt: three turns, about fifty seconds, and
+roughly a third of a cent of AI spend — about ninety-four
+percent cheaper than the same tokens on Claude Opus 5.5.
+
+19
+00:02:25,431 --> 00:02:29,922
+Every change is in a git-apply-ready patch, with a per-file
+report.
+
+20
+00:02:37,089 --> 00:02:39,564
+And Capy is honest about what it can't do.
+
+21
+00:02:39,564 --> 00:02:49,581
+On a repo with a test that was already failing under Jest, it
+flags that file at the baseline, never spends tokens on it, and
+reports it for a human instead of hiding it.
+
+22
+00:02:50,481 --> 00:02:55,295
+My favorite feature about Fireworks Nexus is Nexus Auto's
+per-turn routing.
+
+23
+00:02:55,295 --> 00:03:07,491
+In one run, an easy mock fix went to DeepSeek Ultra-fast in
+under two seconds, while a trickier module-isolation case was
+routed to a stronger GLM model — all through the same auto model
+id.
+
+24
+00:03:07,491 --> 00:03:12,819
+I never picked a model, and I still got the routing, the
+receipts, and the savings.
+
+25
+00:03:13,719 --> 00:03:21,118
+And here's the proof, right in the Nexus dashboard. Analytics
+shows the week's traffic across open-weight models.
+
+26
+00:03:21,118 --> 00:03:29,369
+Savings compares our spend to Claude Opus 5.5: six dollars
+versus about seventy-six, with a ninety-six percent cache hit
+rate.
+
+27
+00:03:30,269 --> 00:03:41,554
+Capy. Deterministic codemods for the boring eighty percent.
+Nexus Auto for the gnarly twenty. And tests as the receipt. Try
+it with pnpm capy demo.

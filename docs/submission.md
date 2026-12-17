@@ -7,6 +7,7 @@
 
 - [ ] Working project link (public repository) with setup steps, dependencies and model settings — see the [README](../README.md).
 - [ ] Demo video covering: the problem → walkthrough (what we built, how we designed it, how we used Nexus and our model option) → live demo on real input → “My favorite feature about Fireworks Nexus is…” with an example from this build. Script: [`demo-script.md`](demo-script.md).
+- [ ] Demo video file (3:42, 1080p): [`demo/capy-demo.mp4`](demo/capy-demo.mp4) · captions: [`demo/capy-demo.srt`](demo/capy-demo.srt).
 - [ ] **Proof of Nexus use: Analytics screenshot** → `docs/images/nexus-analytics.png`.
 - [ ] **Proof of Nexus use: Savings screenshot** → `docs/images/nexus-savings.png`.
 - [ ] Confirm the repository is public and contains no secrets (`.env`, API keys, tokens).

@@ -17,7 +17,7 @@ Large codebase migrations — moving a 33-file Jest suite to Vitest, dragging a 
 </p>
 
 <p align="center">
-  <b>Demo video</b> — 3:42, 1080p, live run + walkthrough + Nexus dashboard proof (uploaded with the HackerSquad submission) · script in <a href="docs/demo-script.md">docs/demo-script.md</a> · reproducible pipeline in <code>video/</code><br/>
+  <b>Demo video</b> — 3:42, 1080p, live run + walkthrough + Nexus dashboard proof: <a href="docs/demo/capy-demo.mp4">docs/demo/capy-demo.mp4</a> (<a href="docs/demo/capy-demo.srt">captions</a>) · script in <a href="docs/demo-script.md">docs/demo-script.md</a> · reproducible pipeline in <code>video/</code><br/>
   <b>Pitch deck:</b> <a href="pitch/capy-pitch.pdf">pitch/capy-pitch.pdf</a>
 </p>
 
