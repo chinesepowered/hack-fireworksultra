@@ -95,10 +95,6 @@ Every turn is surfaced live in Studio and recorded in the report with served mod
 
 HackerSquad powers the Buildathon event and is where the working project and demo video are submitted. Submission assets are prepared in [`docs/demo-script.md`](docs/demo-script.md) and [`docs/submission.md`](docs/submission.md).
 
-### Open-source stack (not sponsors)
-
-TypeScript everywhere · Node 22+ · pnpm workspaces · ts-morph (AST codemods) · Vitest 5 + Jest (verification) · Hono + SSE (Studio server) · React 19 + Vite 7 (Capy Studio) · OpenAI SDK pointed at Fireworks (OpenAI-compatible) · execa · diff · zod · lucide-react.
-
 ---
 
 ## Architecture
